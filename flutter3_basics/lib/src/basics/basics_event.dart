@@ -545,6 +545,9 @@ mixin IHandlePointerEventMixin {
   /// [PointerDispatchMixin]
   bool enableEventHandled = true;
 
+  /// 是否是第一个手指按下
+  bool isFirstEventDown = false;
+
   /// 第一个手指按下事件
   PointerEvent? firstDownEvent;
   PointerEvent? firstMoveEvent;
@@ -557,8 +560,11 @@ mixin IHandlePointerEventMixin {
   /// 第一个手指每次[PointerMoveEvent]事件的移动距离
   Offset firstMoveOffset = Offset.zero;
 
+  /// 第一个手指相对于[firstDownEvent]事件的移动距离
+  Offset firstDownMoveOffset = Offset.zero;
+
   @flagProperty
-  bool _isFirstEventCancel = false;
+  bool _isFirstEventCancel = true;
 
   /// 标记, 第一个手指的事件是否处理了, 会在下次down时, 自动重置为false
   @flagProperty
@@ -568,28 +574,43 @@ mixin IHandlePointerEventMixin {
   @flagProperty
   bool ignoreEventHandle = false;
 
+  /// 获取事件位置, 可以映射变换
+  Offset getHandlePointerEventPosition(PointerEvent event) =>
+      event.localPosition;
+
   /// 开始派发事件, 一定会调用
   @entryPoint
   void dispatchPointerEvent(PointerDispatchMixin dispatch, PointerEvent event) {
     if (event is PointerDownEvent) {
       if (firstDownEvent == null || _isFirstEventCancel) {
+        isFirstEventDown = true;
         isFirstEventHandled = false;
         _isFirstEventCancel = false;
         firstDownEvent = event;
         _firstLastMoveEvent = event;
         dispatchFirstPointerEvent(dispatch, event);
       }
-    } else if (event is PointerMoveEvent) {
-      if (event.pointer == firstDownEvent?.pointer) {
-        firstMoveOffset =
-            event.localPosition - (_firstLastMoveEvent ?? event).localPosition;
-        firstMoveEvent = event;
-        _firstLastMoveEvent = event;
-      }
-    } else if (event is PointerUpEvent || event is PointerCancelEvent) {
-      //ignoreHandle = false; //请手动重置
-      if (event.pointer == firstDownEvent?.pointer) {
-        _isFirstEventCancel = true;
+    } else {
+      final firstDownEvent = this.firstDownEvent;
+      if (firstDownEvent != null && event.pointer == firstDownEvent.pointer) {
+        if (event is PointerMoveEvent) {
+          firstMoveOffset =
+              getHandlePointerEventPosition(event) -
+              getHandlePointerEventPosition(_firstLastMoveEvent ?? event);
+          firstDownMoveOffset =
+              getHandlePointerEventPosition(event) -
+              getHandlePointerEventPosition(firstDownEvent);
+          firstMoveEvent = event;
+          _firstLastMoveEvent = event;
+        } else if (event is PointerUpEvent || event is PointerCancelEvent) {
+          //ignoreHandle = false; //请手动重置
+          //this.firstDownEvent = null;
+          //firstMoveEvent = null;
+          //_firstLastMoveEvent = null;
+          isFirstEventDown = false;
+          _isFirstEventCancel = true;
+        }
+        dispatchFirstPointerEvent(dispatch, event);
       }
     }
   }

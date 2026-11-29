@@ -104,6 +104,7 @@ part 'src/component/data_chunk_info.dart';
 part 'src/component/date_template_parser.dart';
 part 'src/component/debounce.dart';
 part 'src/component/default_extension_map.dart';
+part 'src/component/distance_length.dart';
 part 'src/component/four_point.dart';
 part 'src/component/fps.dart';
 part 'src/component/frame_paint.dart';

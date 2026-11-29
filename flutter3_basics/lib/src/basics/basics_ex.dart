@@ -1924,6 +1924,7 @@ extension RectEx on Rect {
   }
 
   /// 扩展一个[EdgeInsets]的距离
+  /// @return 返回扩展后的矩形
   Rect expand([EdgeInsets? edgeInsets]) {
     if (edgeInsets == null) {
       return this;
@@ -1937,6 +1938,7 @@ extension RectEx on Rect {
   }
 
   /// 填充一个[EdgeInsets]的距离
+  /// @return 返回填充后的矩形
   Rect padding([EdgeInsets? edgeInsets]) {
     if (edgeInsets == null) {
       return this;
@@ -1950,23 +1952,26 @@ extension RectEx on Rect {
   }
 
   /// 根据[alignment]获取对应的[Rect]锚点
+  /// - [Alignment.withinRect] 参考系统方法
+  /// @return 返回对应的[Offset]锚点
   Offset alignmentOffset(Alignment alignment) {
-    if (alignment == Alignment.topLeft) {
+    if (alignment == .topLeft) {
       return lt;
     }
-    if (alignment == Alignment.topRight) {
+    if (alignment == .topRight) {
       return rt;
     }
-    if (alignment == Alignment.bottomLeft) {
+    if (alignment == .bottomLeft) {
       return lb;
     }
-    if (alignment == Alignment.bottomRight) {
+    if (alignment == .bottomRight) {
       return rb;
     }
     return center;
   }
 
   /// 当前矩形是否完全包含另一个矩形
+  /// @return 当前矩形是否完全包含另一个矩形
   bool containsRect(Rect? rect, [double epsilon = precisionErrorTolerance]) {
     if (rect == null) {
       return false;
@@ -1983,6 +1988,7 @@ extension RectEx on Rect {
 
   /// 获取旋转后的矩形
   /// - [radians] 旋转弧度
+  /// @return 获取旋转后的矩形
   Rect rotate(double radians, {double? anchorX, double? anchorY}) {
     final matrix = createRotateMatrix(
       radians,

@@ -688,14 +688,14 @@ class CanvasAxisManager extends IPainter
                     axisLabelOffset;
                 return Offset(x, viewPoint.y - axisLabelOffset);
               },
-              onPaintAction: (painter, offset) {
+              onPaintAction: (painter, textOffset) {
                 canvas.withRotate(
                   -90,
                   () {
-                    painter.paint(canvas, offset);
+                    painter.paint(canvas, textOffset);
                   },
-                  pivotX: offset.x,
-                  pivotY: offset.y,
+                  pivotX: textOffset.x,
+                  pivotY: textOffset.y,
                 );
               },
             );

@@ -862,10 +862,12 @@ extension CanvasEx on Canvas {
     Alignment alignment = .topLeft,
     ui.Offset offset = ui.Offset.zero,
     Offset? Function(TextPainter painter)? getOffset,
-    //--拦截绘制操作
-    void Function(TextPainter painter, Offset offset)? onPaintAction,
     //--绘制前的回调
-    void Function(TextPainter painter, Offset offset)? onBeforeAction,
+    void Function(TextPainter painter, Offset textOffset)? onBeforeAction,
+    //--拦截绘制操作
+    void Function(TextPainter painter, Offset textOffset)? onPaintAction,
+    //--绘制后的回调
+    void Function(TextPainter painter, Offset textOffset)? onAfterAction,
     String? debugLabel,
   }) {
     debugger(when: !isIos && debugLabel != null);
@@ -896,6 +898,7 @@ extension CanvasEx on Canvas {
       textAlign: textAlign,
       textDirection: textDirection ?? .ltr,
     )..layout();
+    //文本最终绘制的偏移
     final textOffset =
         (getOffset?.call(painter) ??
             (bounds == null
@@ -910,6 +913,7 @@ extension CanvasEx on Canvas {
     } else {
       painter.paint(this, textOffset);
     }
+    onAfterAction?.call(painter, textOffset);
     return painter.size;
   }
 

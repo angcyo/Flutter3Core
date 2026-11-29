@@ -35,7 +35,7 @@ extension OffsetMathEx on Offset {
     return math.sqrt(math.pow(dx - b.dx, 2) + math.pow(dy - b.dy, 2));
   }
 
-  /// 求c边的长度
+  /// 求c边的长度, 返回值正负数
   double cOffset(Offset b) => d(b);
 
   /// 获取2个点之间的中心点

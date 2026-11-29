@@ -166,13 +166,15 @@ class CanvasElementControlManager with Diagnosticable, PointerDispatchMixin {
   /// 控制点的绘制由[paint]方法驱动
   /// 事件由[PointerDispatchMixin]驱动
   CanvasElementControlManager(this.canvasElementManager) {
+    //优先处理事件
+    addHandleEventClient(elementOverlayControl);
+    //--其次
     addHandleEventClient(elementSelectComponent);
     addHandleEventClient(deleteControl);
     addHandleEventClient(rotateControl);
     addHandleEventClient(scaleControl);
     addHandleEventClient(lockControl);
     addHandleEventClient(translateControl);
-    addHandleEventClient(elementOverlayControl);
   }
 
   //region --paint/event--
@@ -335,13 +337,14 @@ class CanvasElementControlManager with Diagnosticable, PointerDispatchMixin {
     final angle = paintProperty.angle.sanitizeRadians;
     @sceneCoordinate
     final angleAnchor = paintProperty.paintCenter;
+    final canvasStyle = canvasDelegate.canvasStyle;
 
     final textPainter = TextPainter(
       text: TextSpan(
         text: text,
         style: TextStyle(
-          color: canvasDelegate.canvasStyle.paintInfoTextColor,
-          fontSize: canvasDelegate.canvasStyle.paintInfoTextFontSize,
+          color: canvasStyle.paintInfoTextColor,
+          fontSize: canvasStyle.paintInfoTextFontSize,
         ),
       ),
       textDirection: TextDirection.ltr,
@@ -352,23 +355,20 @@ class CanvasElementControlManager with Diagnosticable, PointerDispatchMixin {
     @viewCoordinate
     final angleCenter = canvasViewBox.toViewPoint(angleAnchor);
 
-    final paintInfoTextPadding =
-        canvasDelegate.canvasStyle.paintInfoTextPadding;
+    final paintInfoTextPadding = canvasStyle.paintInfoTextPadding;
     final boundsWidth = textPainter.width + paintInfoTextPadding.horizontal;
     final boundsHeight = textPainter.height + paintInfoTextPadding.vertical;
 
     final textBounds = switch (paintInfoDirection) {
       AxisDirection.down => Rect.fromLTWH(
         elementBounds.center.dx - boundsWidth / 2,
-        elementBounds.bottom + canvasDelegate.canvasStyle.paintInfoOffset,
+        elementBounds.bottom + canvasStyle.paintInfoOffset,
         boundsWidth,
         boundsHeight,
       ),
       _ => Rect.fromLTWH(
         elementBounds.center.dx - boundsWidth / 2,
-        elementBounds.top -
-            canvasDelegate.canvasStyle.paintInfoOffset -
-            boundsHeight,
+        elementBounds.top - canvasStyle.paintInfoOffset - boundsHeight,
         boundsWidth,
         boundsHeight,
       ),
@@ -376,10 +376,10 @@ class CanvasElementControlManager with Diagnosticable, PointerDispatchMixin {
 
     canvas.withRotateRadians(angle, () {
       canvas.drawRRect(
-        textBounds.toRRect(canvasDelegate.canvasStyle.paintInfoBgRadiusSize),
+        textBounds.toRRect(canvasStyle.paintInfoBgRadiusSize),
         Paint()
-          ..color = canvasDelegate.canvasStyle.paintInfoBgColor
-          ..style = PaintingStyle.fill,
+          ..color = canvasStyle.paintInfoBgColor
+          ..style = .fill,
       );
 
       final flip = angle > pi / 2 && angle < 3 * pi / 2;
