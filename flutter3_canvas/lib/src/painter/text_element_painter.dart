@@ -12,6 +12,9 @@ class TextElementPainter extends ElementPainter {
 
   //--get--
 
+  ///是否是有效的文本元素
+  bool get isValidTextElement => textPainter != null;
+
   /// 是否是矢量文本元素
   /// - [elementOutputPathList]
   bool get isVectorTextElement => textPainter?.useVectorText == true;

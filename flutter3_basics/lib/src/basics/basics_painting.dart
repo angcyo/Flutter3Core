@@ -928,8 +928,8 @@ extension CanvasEx on Canvas {
     Color? tintColor,
     ui.ColorFilter? colorFilter,
     EdgeInsets? dstPadding,
-    BoxFit? fit = BoxFit.contain,
-    Alignment? alignment = Alignment.center,
+    BoxFit? fit = .contain,
+    Alignment? alignment = .center,
     String? debugLabel,
   }) {
     if (picture == null) {

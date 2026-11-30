@@ -1942,6 +1942,8 @@ class MouseCursorIntent {
   bool get isEmpty => mouseCursors.isEmpty;
 
   /// 添加一个鼠标样式
+  /// - [tag] 去重使用
+  /// - [cursor] 鼠标样式
   @api
   bool addCursorStyle(String tag, MouseCursor? cursor) {
     if (cursor == null || this.tag != tag) {
@@ -1956,6 +1958,8 @@ class MouseCursorIntent {
   }
 
   /// 移除一个鼠标样式
+  /// - [tag] 去重使用
+  /// - [cursor] 鼠标样式
   @api
   void removeCursorStyle(String tag, MouseCursor? cursor) {
     if (this.tag != tag) {

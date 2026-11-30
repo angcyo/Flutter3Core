@@ -19,6 +19,19 @@ class ControlBounds {
 
   ControlBounds(this.bounds, {this.refBounds, required this.refAlign});
 
+  /// 从圆心, 半径创建
+  ControlBounds.fromCenter(
+    Offset center,
+    double radius, {
+    Offset centerOffset = Offset.zero,
+    this.refBounds,
+    this.refAlign = .center,
+  }) : bounds = Rect.fromCenter(
+         center: center + centerOffset,
+         width: radius * 2,
+         height: radius * 2,
+       );
+
   //MARK: - method
 
   /// 是否包含指定的点

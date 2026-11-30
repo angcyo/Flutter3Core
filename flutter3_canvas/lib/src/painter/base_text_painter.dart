@@ -21,7 +21,10 @@ abstract class BaseTextPainter {
   /// 文本字体
   String? fontFamily;
 
-  /// 绘制方向
+  /// 文本绘制方向
+  /// - 默认横向绘制
+  /// - 垂直绘制
+  /// - [orientationRotate]
   int orientation = kHorizontal;
 
   /// 文本是否要在[orientation]方向上顺时针旋转90°
@@ -96,10 +99,12 @@ abstract class BaseTextPainter {
 
   /// 计算出来的绘制对象的边界
   /// [initPainter]
+  @dp
   Rect _painterBounds = Rect.zero;
 
   /// 当前绘制对象占用的大小
   /// 如果是曲线文本, left/top 可能是负值
+  @dp
   @output
   Rect get painterBounds => Rect.zero;
 
@@ -490,6 +495,7 @@ class SingleCharTextPainter extends BaseTextPainter {
 
   //---
 
+  @dp
   @override
   Rect get painterBounds => _painterBounds;
 
@@ -1065,6 +1071,7 @@ class SingleCurveCharTextPainter extends SingleCharTextPainter {
   //MARK: - config
 
   /// 曲线文本的半径, 支持正负数
+  /// - [isReverseCurve]
   @configProperty
   double curveRadius = 0;
 
@@ -1091,8 +1098,13 @@ class SingleCurveCharTextPainter extends SingleCharTextPainter {
   bool get isReverseCurve => curveRadius < 0;
 
   /// 整体参考的曲线半径
+  @dp
   @tempFlag
   double refCurveRadius = 0;
+
+  /// 曲线圆参考的0,0原始点
+  @output
+  Offset refCurveOrigin = .zero;
 
   /// 曲线圆参考的中心点
   @output
@@ -1144,26 +1156,25 @@ class SingleCurveCharTextPainter extends SingleCharTextPainter {
       }
       curveCenterOffset = offset;
     }
+    // 曲线参考的原始点位置
+    refCurveOrigin = orientation.isVertical
+        ? Offset(curveCenterOffset, painterBounds.height / 2)
+        : Offset(painterBounds.width / 2, curveCenterOffset);
     // 曲线参考的中心位置
-    refCurveCenter = orientation.isVertical
-        ? (isReverseCurve
-              ? Offset(
-                  curveCenterOffset + refCurveRadius,
-                  painterBounds.height / 2,
-                )
-              : Offset(
-                  curveCenterOffset - refCurveRadius,
-                  painterBounds.height / 2,
-                ))
-        : (isReverseCurve
-              ? Offset(
-                  painterBounds.width / 2,
-                  curveCenterOffset - refCurveRadius,
-                )
-              : Offset(
-                  painterBounds.width / 2,
-                  curveCenterOffset + refCurveRadius,
-                ));
+    refCurveCenter =
+        refCurveOrigin +
+        Offset(
+          orientation.isVertical
+              ? isReverseCurve
+                    ? refCurveRadius
+                    : -refCurveRadius
+              : 0,
+          orientation.isVertical
+              ? 0
+              : isReverseCurve
+              ? -refCurveRadius
+              : refCurveRadius,
+        );
 
     //MARK: 1. 计算出每一行的曲线半径, 以及每个字符对应的旋转弧度和总的弧度
     for (final line in charList) {

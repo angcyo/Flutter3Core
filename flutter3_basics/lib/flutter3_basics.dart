@@ -98,6 +98,7 @@ part 'src/bom.dart';
 part 'src/component/app_lifecycle_mixin.dart';
 part 'src/component/async_operation.dart';
 part 'src/component/batch_completer.dart';
+part 'src/component/circle_info.dart';
 part 'src/component/compliance.dart';
 part 'src/component/custom_painter.dart';
 part 'src/component/data_chunk_info.dart';

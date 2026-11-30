@@ -1514,7 +1514,7 @@ class ElementSelectComponent extends ElementGroupPainter
         } else if (event.isPointerUp) {
           //选择结束
           //debugger();
-          if (event.isMoveExceed(firstDownEvent?.localPosition)) {
+          if (event.isMoveExceed(firstDownPosition)) {
             //移动了手指, 可能是滑动选择元素
             final selectList = _getSelectBoundsElementList();
             if (isNullOrEmpty(selectList) && !_noCanvasEventHandle()) {

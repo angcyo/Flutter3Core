@@ -5,6 +5,7 @@ part of '../../flutter3_basics.dart';
 /// @date 2026/11/29
 ///
 /// 距离长度
+@immutable
 class DistanceLength {
   /// 根据点 p1 和中心点 c，获取八方向的 Alignment
   static Alignment getAlignment8(Offset p1, Offset c) {

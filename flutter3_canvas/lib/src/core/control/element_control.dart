@@ -116,6 +116,7 @@ class BaseControl
 
   BaseControl(this.canvasElementControlManager, this.controlType);
 
+  /// 通常在选中元素之后, 才会触发
   /// - [CanvasElementControlManager.paint] 驱动
   @entryPoint
   void paintControl(Canvas canvas, PaintMeta paintMeta) {
@@ -358,7 +359,7 @@ class BaseControl
     loadAssetSvgPicture(
       'packages/flutter3_canvas/assets/svg/$svgName',
       prefix: null,
-    ).then((value) async {
+    ).then((value) {
       /*final size = value.size;
       final base64 = await value.picture
           .toImageSync(size.width.round(), size.height.round())
