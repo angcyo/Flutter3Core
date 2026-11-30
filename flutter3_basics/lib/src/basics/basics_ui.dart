@@ -925,6 +925,10 @@ extension WidgetEx on Widget {
     //--
     GestureLongPressCallback? onLongPress,
     GestureTapCallback? onTap,
+    GestureTapDownCallback? onTapDown,
+    GestureTapMoveCallback? onTapMove /*此方法可以不会触发, 请使用[onPanUpdate]*/,
+    GestureTapUpCallback? onTapUp,
+    GestureTapCancelCallback? onTapCancel,
     //--
     HitTestBehavior? behavior = HitTestBehavior.translucent,
   }) {
@@ -943,6 +947,10 @@ extension WidgetEx on Widget {
       //--
       onLongPress: onLongPress,
       onTap: onTap,
+      onTapDown: onTapDown,
+      onTapMove: onTapMove,
+      onTapUp: onTapUp,
+      onTapCancel: onTapCancel,
       //--
       behavior: behavior,
       child: this,

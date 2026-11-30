@@ -61,4 +61,46 @@ class CircleInfo {
 
     return CircleInfo(center, radius);
   }
+
+  /// 已知圆周上的两个点 p1、p2，并且要求圆心的 X 坐标等于 p1.x，可以通过垂直平分线求出圆心。
+  ///
+  /// 设：
+  /// - p1 = (x1, y1)
+  /// - p2 = (x2, y2)
+  /// - 圆心 c = (x1, cy)
+  factory CircleInfo.fromPointsSameX(Offset p1, Offset p2, {double? cx}) {
+    cx ??= p1.dx;
+    final dy = p1.dy - p2.dy;
+
+    if (dy.abs() < 1e-10) {
+      return CircleInfo(Offset.zero, 0);
+    }
+
+    final cy =
+        (pow(cx - p1.dx, 2) +
+            pow(p1.dy, 2) -
+            pow(cx - p2.dx, 2) -
+            pow(p2.dy, 2)) /
+        (2 * dy);
+
+    final center = Offset(cx, cy);
+    final radius = (center - p1).distance;
+
+    return CircleInfo(center, radius);
+
+    /*final dx = p2.dx - p1.dx;
+    final dy = p2.dy - p1.dy;
+
+    // 两点 Y 坐标相同时，不存在有限半径的唯一解
+    if (dy.abs() < 1e-10) {
+      return CircleInfo(Offset.zero, 0);
+    }
+
+    final cy = (dx * dx + p2.dy * p2.dy - p1.dy * p1.dy) / (2 * dy);
+
+    final center = Offset(p1.dx, cy);
+    final radius = sqrt(pow(center.dx - p1.dx, 2) + pow(center.dy - p1.dy, 2));
+
+    return CircleInfo(center, radius);*/
+  }
 }
