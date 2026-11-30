@@ -8,8 +8,8 @@ part of '../../flutter3_basics.dart';
 @immutable
 class CircleInfo {
   /// 判断圆心相对于 p1 -> p2 连线的位置
-  ///  1：上侧（数学坐标系左侧）
-  /// -1：下侧（数学坐标系右侧）
+  ///  1：下侧
+  /// -1：上侧
   ///  0：在线上
   static int getCenterSide(Offset p1, Offset p2, Offset center) {
     final cross =
@@ -19,7 +19,7 @@ class CircleInfo {
     if (cross.abs() < 1e-10) return 0;
 
     // Flutter Y 轴向下，叉积为正代表屏幕坐标的右侧
-    return cross > 0 ? -1 : 1;
+    return cross > 0 ? 1 : -1;
   }
 
   /// 圆心
@@ -28,15 +28,13 @@ class CircleInfo {
   /// 半径
   final double radius;
 
-  ///  1：上侧（数学坐标系左侧）
-  /// -1：下侧（数学坐标系右侧）
+  ///  1：下侧
+  /// -1：上侧
   ///  0：在线上
   final int side;
 
   /// 半径的负值，根据 side 的正负
-  /// 上侧：-radius
-  /// 下侧：radius
-  double get radiusSide => -side * radius;
+  double get radiusSide => side * radius;
 
   const CircleInfo(this.center, this.radius, this.side);
 
