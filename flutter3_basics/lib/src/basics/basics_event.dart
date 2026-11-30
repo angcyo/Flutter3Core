@@ -546,16 +546,27 @@ mixin IHandlePointerEventMixin {
   bool enableEventHandled = true;
 
   /// 是否是第一个手指按下
-  bool isFirstEventDown = false;
+  bool get isFirstEventDown => firstDownEvent != null;
+
+  /// 是否是第一个手指事件
+  /// - [isFirstPointerEvent]
+  int? firstEventPointer;
 
   /// 第一个手指按下事件
   PointerEvent? firstDownEvent;
   PointerEvent? firstMoveEvent;
-  PointerEvent? _firstLastMoveEvent;
 
   /// 最后一个有效的手指移动事件
   /// - 自定义处理
   PointerEvent? lastMoveEvent;
+
+  //--
+
+  /// 第一个手指按下位置
+  Offset? firstDownPosition;
+
+  /// 第一个手指移动位置
+  Offset? firstMovePosition;
 
   /// 第一个手指每次[PointerMoveEvent]事件的移动距离
   Offset firstMoveOffset = Offset.zero;
@@ -563,10 +574,10 @@ mixin IHandlePointerEventMixin {
   /// 第一个手指相对于[firstDownEvent]事件的移动距离
   Offset firstDownMoveOffset = Offset.zero;
 
-  @flagProperty
-  bool _isFirstEventCancel = true;
+  //--
 
   /// 标记, 第一个手指的事件是否处理了, 会在下次down时, 自动重置为false
+  /// - 自定义flag
   @flagProperty
   bool isFirstEventHandled = false;
 
@@ -575,6 +586,7 @@ mixin IHandlePointerEventMixin {
   bool ignoreEventHandle = false;
 
   /// 获取事件位置, 可以映射变换
+  @overridePoint
   Offset getHandlePointerEventPosition(PointerEvent event) =>
       event.localPosition;
 
@@ -582,35 +594,35 @@ mixin IHandlePointerEventMixin {
   @entryPoint
   void dispatchPointerEvent(PointerDispatchMixin dispatch, PointerEvent event) {
     if (event is PointerDownEvent) {
-      if (firstDownEvent == null || _isFirstEventCancel) {
-        isFirstEventDown = true;
+      if (firstDownEvent == null) {
+        firstEventPointer = event.pointer;
         isFirstEventHandled = false;
-        _isFirstEventCancel = false;
         firstDownEvent = event;
-        _firstLastMoveEvent = event;
+        firstMoveEvent = event;
+        firstDownPosition = getHandlePointerEventPosition(event);
         dispatchFirstPointerEvent(dispatch, event);
       }
     } else {
       final firstDownEvent = this.firstDownEvent;
-      if (firstDownEvent != null && event.pointer == firstDownEvent.pointer) {
+      if (firstDownEvent != null && isFirstPointerEvent(dispatch, event)) {
         if (event is PointerMoveEvent) {
+          firstMovePosition = getHandlePointerEventPosition(event);
           firstMoveOffset =
-              getHandlePointerEventPosition(event) -
-              getHandlePointerEventPosition(_firstLastMoveEvent ?? event);
-          firstDownMoveOffset =
-              getHandlePointerEventPosition(event) -
-              getHandlePointerEventPosition(firstDownEvent);
+              firstMovePosition! -
+              getHandlePointerEventPosition(firstMoveEvent ?? event);
+          firstDownMoveOffset = firstMovePosition! - firstDownPosition!;
           firstMoveEvent = event;
-          _firstLastMoveEvent = event;
-        } else if (event is PointerUpEvent || event is PointerCancelEvent) {
-          //ignoreHandle = false; //请手动重置
-          //this.firstDownEvent = null;
-          //firstMoveEvent = null;
-          //_firstLastMoveEvent = null;
-          isFirstEventDown = false;
-          _isFirstEventCancel = true;
         }
         dispatchFirstPointerEvent(dispatch, event);
+        if (event is PointerUpEvent) {
+          //ignoreHandle = false; //请手动重置
+          this.firstDownEvent = null;
+          firstMoveEvent = null;
+        }
+      } else if (event is PointerCancelEvent) {
+        //取消事件
+        this.firstDownEvent = null;
+        firstMoveEvent = null;
       }
     }
   }
@@ -671,7 +683,7 @@ mixin IHandlePointerEventMixin {
 
   /// 是否是第一个手指的事件
   bool isFirstPointerEvent(PointerDispatchMixin dispatch, PointerEvent event) =>
-      firstDownEvent?.pointer == event.pointer;
+      firstEventPointer == event.pointer;
 
   /// 第一个手指, 移动的距离是否超过指定的阈值
   bool isFirstMoveExceed([double threshold = kTouchSlop]) {
@@ -789,6 +801,9 @@ mixin PointerDispatchMixin {
         final cancelEvent = createPointerCancelEvent(event);
         for (var element in clientList) {
           if (element != interceptHandleTarget) {
+            //--dispatch
+            element.dispatchPointerEvent(this, cancelEvent);
+            //--
             element.onPointerEvent(this, cancelEvent);
           }
         }

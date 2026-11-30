@@ -136,7 +136,7 @@ class CanvasElementControlManager with Diagnosticable, PointerDispatchMixin {
 
   /// 是否正在移动元素, 也有可能在双击
   bool get isTranslateElement =>
-      _currentControlRef?.target?.controlType == ControlTypeEnum.translate;
+      _currentControlRef?.target?.controlType == .translate;
 
   /// 是否正在一定元素, 并且没有结束
   bool get isTranslateElementStart => isTranslateElement && isControlElement;
@@ -148,8 +148,7 @@ class CanvasElementControlManager with Diagnosticable, PointerDispatchMixin {
 
   /// 是否正在控制元素中
   bool get isControlElement =>
-      _currentControlState == ControlStateEnum.start ||
-      _currentControlState == ControlStateEnum.update;
+      _currentControlState == .start || _currentControlState == .update;
 
   /// 获取选中元素的边界
   Rect? get selectBounds => isSelectedElement

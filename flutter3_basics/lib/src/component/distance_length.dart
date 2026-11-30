@@ -6,13 +6,37 @@ part of '../../flutter3_basics.dart';
 ///
 /// 距离长度
 class DistanceLength {
+  /// 根据点 p1 和中心点 c，获取八方向的 Alignment
+  static Alignment getAlignment8(Offset p1, Offset c) {
+    final dx = p1.dx - c.dx;
+    final dy = p1.dy - c.dy;
+
+    if (dx == 0 && dy == 0) return .center;
+
+    final angle = math.atan2(dy, dx);
+    final index = ((angle / (math.pi / 4)).round() + 8) % 8;
+
+    const directions = [
+      Alignment.centerRight,
+      Alignment.bottomRight,
+      Alignment.bottomCenter,
+      Alignment.bottomLeft,
+      Alignment.centerLeft,
+      Alignment.topLeft,
+      Alignment.topCenter,
+      Alignment.topRight,
+    ];
+
+    return directions[index];
+  }
+
   /// 第一个点
   final Offset start;
 
   /// 第二个点
   final Offset end;
 
-  DistanceLength(this.start, this.end);
+  const DistanceLength(this.start, this.end);
 
   /// 从指针事件创建
   factory DistanceLength.fromPointerEvent(
@@ -36,15 +60,20 @@ class DistanceLength {
 
   /// 根据 Alignment 计算有符号斜边移动距离
   ///
+  /// - [center]参考中心
+  /// - [alignment]参考方位
+  ///
   /// alignment: 移动方向参考
   /// 返回值：
   ///   正数：沿 Alignment 向[Alignment.center]方向移动
   ///   负数：沿 Alignment 向[Alignment.center]相反方向移动
-  double distanceWithAlignment(
-    Alignment alignment /*, {
-    double tolerance = 0.001,
-  }*/,
-  ) {
+  double distanceWithAlignment({
+    Offset? center,
+    Alignment? alignment,
+    //double tolerance = 0.001,
+  }) {
+    alignment ??= getAlignment8(start, center ?? Offset.zero);
+
     final dx = distanceX;
     final dy = distanceY;
 
@@ -102,5 +131,21 @@ class DistanceLength {
     }
 
     return dot >= 0 ? distance : -distance;*/
+  }
+}
+
+extension DistanceOffsetEx on Offset {
+  /// 移动是否超过阈值.
+  bool isMoveExceed(Offset? other, [double threshold = kTouchMoveSlop]) {
+    if (other == null) {
+      return false;
+    }
+    return (dx - other.dx).abs() >= threshold ||
+        (dy - other.dy).abs() >= threshold;
+  }
+
+  /// 移动是否超过阈值.
+  bool isExceed([double threshold = kTouchMoveSlop]) {
+    return dx.abs() >= threshold || dy.abs() >= threshold;
   }
 }

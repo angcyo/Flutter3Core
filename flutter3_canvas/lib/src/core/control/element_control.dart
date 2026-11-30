@@ -584,7 +584,7 @@ class RotateControl extends BaseControl {
         _startElementAngle = _targetElement?.elementAngle ?? 0;
       } else if (event.isPointerMove) {
         if (isFirstHandle) {
-          if (firstDownEvent?.isMoveExceed(event.localPosition) == true) {
+          if (firstDownPosition?.isMoveExceed(event.localPosition) == true) {
             //首次移动, 并且超过了阈值
             isFirstHandle = false;
             startControlTarget(
@@ -699,7 +699,7 @@ class ScaleControl extends BaseControl {
     if (isPointerDownIn) {
       if (event.isPointerMove) {
         if (isFirstHandle) {
-          if (firstDownEvent?.isMoveExceed(event.localPosition) == true) {
+          if (firstDownPosition?.isMoveExceed(event.localPosition) == true) {
             //首次移动, 并且超过了阈值
             isFirstHandle = false;
             startControlTarget(
@@ -962,7 +962,8 @@ class TranslateControl extends BaseControl
           //debugger();
           if (isPointerDownIn) {
             if (isFirstHandle && dispatch.pointerCount <= 1) {
-              if (firstDownEvent?.isMoveExceed(event.localPosition) == true) {
+              if (firstDownPosition?.isMoveExceed(event.localPosition) ==
+                  true) {
                 //首次移动, 并且超过了阈值
                 isFirstHandle = false;
                 startControlTarget(selectComponent);
@@ -1000,7 +1001,7 @@ class TranslateControl extends BaseControl
       if (event.isPointerMove) {
         var localPosition = event.localPosition;
         if (isFirstHandle) {
-          if (firstDownEvent?.isMoveExceed(localPosition) == true) {
+          if (firstDownPosition?.isMoveExceed(localPosition) == true) {
             //首次移动, 并且超过了阈值
             isFirstHandle = false;
             canvasElementControlManager.updatePaintInfoType(.location);
