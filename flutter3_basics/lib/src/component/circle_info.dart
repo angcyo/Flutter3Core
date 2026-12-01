@@ -46,6 +46,26 @@ class CircleInfo {
         : 1;
   }
 
+  /// 已知圆周点、圆心和目标点，
+  /// 计算圆心 -> p2 射线上距离 p2 最近的圆周交点。
+  /// ---
+  /// 计算 p2 与圆心连线上,距离 p2 最近的圆周交点
+  /// [center] 圆心, [p1] 圆上一点(用于求半径), [p2] 外部/内部任意点
+  static Offset calculateCircleIntersection({
+    required Offset center,
+    required Offset p1,
+    required Offset p2,
+  }) {
+    final double radius = (p1 - center).distance; // 半径
+    final Offset d = p2 - center; // 方向向量
+    final double len = d.distance; // |d|
+
+    if (len < 1e-9) return center; // p2 与圆心重合,无唯一解
+
+    final Offset u = d / len; // 单位向量
+    return center + u * radius; // Q = C + r·u
+  }
+
   /// 圆心
   final Offset center;
 
@@ -185,5 +205,34 @@ class CircleInfo {
     final radius = (center - p1).distance;
 
     return CircleInfo(center, radius, getPointSideX(p1, p2));
+  }
+
+  /// 固定 p1，圆心沿 center -> p1 方向移动
+  ///---
+  /// 保持 p1 在圆上不变,半径改为 newR,返回新圆心
+  /// [center] 原圆心, [keepPoint] 圆上固定点, [newRadius] 新半径
+  CircleInfo adjustCircleRadius({
+    required Offset keepPoint,
+    required double newRadius,
+  }) {
+    final double r = (center - keepPoint).distance; // 原半径
+    if (r < 1e-9) return this; // 圆心与 p1 重合,方向未定义
+    final Offset u = (center - keepPoint) / r; // 单位向量 P1 -> C
+    return CircleInfo(
+      keepPoint + u * newRadius, // C' = P1 + u * newR
+      newRadius,
+      side,
+    );
+  }
+
+  /// - [keepPoint] 圆上固定点
+  /// - [p2] 需要计算的点
+  /// @return [p2] 在新圆上的点
+  Offset calculateNewPoint({required Offset keepPoint, required Offset p2}) {
+    return CircleInfo.calculateCircleIntersection(
+      center: center,
+      p1: keepPoint,
+      p2: p2,
+    );
   }
 }
