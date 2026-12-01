@@ -207,6 +207,10 @@ class CanvasStyle {
   /// 控制点的背景颜色
   Color controlBgColor = const Color(0xff333333);
 
+  /// 画布白色标识
+  /// - 自定义白色, 以便支持dark模式
+  Color canvasWhiteColor = const Color(0xffffffff);
+
   //--paintInfo--
 
   /// 元素信息绘制的字体大小

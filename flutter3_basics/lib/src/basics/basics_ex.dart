@@ -2154,6 +2154,8 @@ extension NumEx on num {
   dynamic get inverted => -this;
 
   /// 是否正负取反
+  /// 反转符号
+  /// - [sign]
   num invert([bool invert = true]) => invert == true ? -this : this;
 
   /// 2个数字是否同向, 同正或同负

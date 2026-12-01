@@ -19,6 +19,9 @@ class TextElementPainter extends ElementPainter {
   /// - [elementOutputPathList]
   bool get isVectorTextElement => textPainter?.useVectorText == true;
 
+  /// 是否是垂直绘制
+  bool get isVerticalText => textPainter?.orientation == kVertical;
+
   /// 矢量单字符文本对应的[Path]数据, 此时的[Path]还未进行
   /// [ElementPainter.transformElementOperatePath]
   List<Path> get vectorCharPathList {

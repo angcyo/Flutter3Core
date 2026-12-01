@@ -2324,11 +2324,11 @@ class ElementGroupPainter extends ElementPainter {
       //no op
     } else {
       //debugger();
-      if (propertyType == PainterPropertyType.paint) {
+      if (propertyType == .paint) {
         //组内元素属性改变, 但是不同通过父元素改变的
         //有可能是独立选择了组内某个元素单独修改的属性, 而未修改父元素的属性
         updatePaintPropertyFromChildren();
-      } else if (propertyType == PainterPropertyType.state) {
+      } else if (propertyType == .state) {
         //debugger();
         if (isVisible /*自身可见, 但是child有不可见的元素*/ ) {
           final visibleList = children?.filterVisibleList;
