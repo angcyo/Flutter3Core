@@ -478,6 +478,8 @@ class NormalTextPainter extends BaseTextPainter {
 /// 单字符逐个绘制
 /// [TextPainter]
 /// [NormalTextPainter]
+/// [SingleCharTextPainter]
+/// [SingleCurveCharTextPainter]
 class SingleCharTextPainter extends BaseTextPainter {
   /// 是否使用自定义的删除线/下划线样式
   @configProperty
@@ -895,34 +897,41 @@ class SingleCharTextPainter extends BaseTextPainter {
         final charHeight = charOriginBoundsRotate.height;
         double dx = 0;
         double dy = 0;
+        double alignExtraSpace = 0;
         if (orientation.isVertical) {
-          if (textAlign == TextAlign.center) {
+          if (textAlign == .center) {
             dy = (lineMaxHeight - char.lineHeight) / 2;
-          } else if (textAlign == TextAlign.right ||
-              textAlign == TextAlign.end) {
+            alignExtraSpace = dy;
+          } else if (textAlign == .right || textAlign == .end) {
             dy = lineMaxHeight - char.lineHeight;
+            alignExtraSpace = dy;
+          } else {
+            alignExtraSpace = lineMaxHeight - char.lineHeight;
           }
-          if (crossTextAlign == TextAlign.center) {
+          if (crossTextAlign == .center) {
             dx = (lineMaxWidth - charWidth) / 2;
-          } else if (crossTextAlign == TextAlign.right ||
-              crossTextAlign == TextAlign.end) {
+          } else if (crossTextAlign == .right || crossTextAlign == .end) {
             dx = lineMaxWidth - charWidth;
           }
         } else {
-          if (textAlign == TextAlign.center) {
+          if (textAlign == .center) {
             dx = (lineMaxWidth - char.lineWidth) / 2;
-          } else if (textAlign == TextAlign.right ||
-              textAlign == TextAlign.end) {
+            alignExtraSpace = dx;
+          } else if (textAlign == .right || textAlign == .end) {
             dx = lineMaxWidth - char.lineWidth;
+            alignExtraSpace = dx;
             //debugger();
+          } else {
+            alignExtraSpace = lineMaxWidth - char.lineWidth;
           }
-          /*if (crossTextAlign == TextAlign.center) {
+          /*if (crossTextAlign == .center) {
             dy += (lineMaxHeight - charHeight) / 2;
-          } else if (crossTextAlign == TextAlign.right ||
-              crossTextAlign == TextAlign.end) {
+          } else if (crossTextAlign == .right ||
+              crossTextAlign == .end) {
             dy += lineMaxHeight - charHeight;
           }*/
         }
+        char.alignExtraSpace = alignExtraSpace;
         char.alignOffset = Offset(left + dx, top + dy);
         //end char
         if (orientation.isVertical) {
@@ -1068,6 +1077,7 @@ class SingleCharTextPainter extends BaseTextPainter {
 
 /// 曲线文本, 单字符绘制
 /// [SingleCharTextPainter]
+/// [SingleCurveCharTextPainter]
 class SingleCurveCharTextPainter extends SingleCharTextPainter {
   //MARK: - config
 
@@ -1185,6 +1195,7 @@ class SingleCurveCharTextPainter extends SingleCharTextPainter {
       //每一行都对应不同的曲线半径
       double lineSweepAngle = 0; //总共扫过的弧度
       double lineLastValue = 0; //用于计算lineSweepAngle
+      double alignExtraSweepAngle = 0; //对齐需要额外的扫过的弧度
       for (final char in line) {
         final charOriginBoundsRotate = char.charOriginBoundsRotate;
         final charWidth = charOriginBoundsRotate.width;
@@ -1251,7 +1262,15 @@ class SingleCurveCharTextPainter extends SingleCharTextPainter {
         }
         //字符的弧度
         lineSweepAngle += char.charCurveGapAngle! + char.charCurveAngle!;
+        //对齐需要的额外弧度
+        if (textAlign == .start || textAlign == .left || textAlign == .center) {
+          alignExtraSweepAngle = _chordAngle(
+            char.alignExtraSpace,
+            lineCurveRadius,
+          );
+        }
       } //..end line
+      lineSweepAngle += alignExtraSweepAngle;
       //MARK: 2. 计算每个字符的旋转矩阵
       double startAngle = isReverseCurve
           ? lineSweepAngle / 2

@@ -75,6 +75,11 @@ abstract class BaseCharPainter {
   @autoInjectMark
   Offset alignOffset = Offset.zero;
 
+  /// 对齐需要补充的空间大小, 在计算曲线文本时, 需要考虑这个数值
+  /// - [alignOffset]
+  @autoInjectMark
+  double alignExtraSpace = 0;
+
   //MARK: line temp
 
   /// 这一行的所有文本都在在这个基准线上绘制, 距离行top的正值.
@@ -291,5 +296,13 @@ class CharPathPainter extends BaseCharPainter {
     if (paint != null && charPath != kEmptyPath) {
       canvas.drawPath(charPath.shift(offset), paint);
     }
+  }
+
+  @override
+  String toString() {
+    /*, $charPath, $charPaint*/
+    return 'CharPathPainter(char: $char, charBounds: $charBounds, alignOffset: $alignOffset, alignExtraSpace: $alignExtraSpace'
+        'lineWidth: $lineWidth, lineHeight: $lineHeight, lineStartOffset: $lineStartOffset, '
+        'charCurveAngle: $charCurveAngle)';
   }
 }
