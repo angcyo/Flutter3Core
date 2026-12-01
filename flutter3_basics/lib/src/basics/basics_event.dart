@@ -576,6 +576,11 @@ mixin IHandlePointerEventMixin {
 
   //--
 
+  /// 标记, 第一个手指的事件是否在指定目标按下, 会在up/cancel时, 自动重置为false
+  /// - 自定义flag
+  @flagProperty
+  bool isFirstEventDownInTarget = false;
+
   /// 标记, 第一个手指的事件是否处理了, 会在下次down时, 自动重置为false
   /// - 自定义flag
   @flagProperty
@@ -618,11 +623,13 @@ mixin IHandlePointerEventMixin {
           //ignoreHandle = false; //请手动重置
           this.firstDownEvent = null;
           firstMoveEvent = null;
+          isFirstEventDownInTarget = false;
         }
       } else if (event is PointerCancelEvent) {
         //取消事件
         this.firstDownEvent = null;
         firstMoveEvent = null;
+        isFirstEventDownInTarget = false;
       }
     }
   }

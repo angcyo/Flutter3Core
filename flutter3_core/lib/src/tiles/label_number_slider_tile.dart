@@ -256,61 +256,66 @@ class _LabelNumberSliderTileState extends State<LabelNumberSliderTile>
           ?.expanded(),
       numberWidget?.paddingOnly(right: kX),
     ].row();
+
+    //MARK: - slider
     final minValue = widget.minValue?.toDouble() ?? 0.0;
     final maxValue = widget.maxValue?.toDouble() ?? 1.0;
     double value = _currentValue?.toDouble() ?? minValue;
-    if (value >= minValue && value <= maxValue) {
-    } else {
-      assert(() {
-        final msg = "${widget.label}:$value 超出范围[$minValue~$maxValue]";
-        l.w(msg);
-        debugger();
-        return true;
-      }());
-      value = value.clamp(minValue, maxValue);
+
+    if (widget.showSlider) {
+      if (value >= minValue && value <= maxValue) {
+      } else {
+        assert(() {
+          final msg = "${widget.label}:$value 超出范围[$minValue~$maxValue]";
+          l.w(msg);
+          debugger();
+          return true;
+        }());
+        value = value.clamp(minValue, maxValue);
+      }
     }
+    final bottom = widget.showSlider
+        ? buildSliderWidget(
+            context,
+            value,
+            label: numberStr,
+            divisions: widget.divisions,
+            minValue: minValue,
+            maxValue: maxValue,
+            activeTrackGradientColors: widget.activeTrackGradientColors,
+            activeTrackColor:
+                widget.activeTrackColor ??
+                (widget.inactiveTrackGradientColors == null
+                    ? globalTheme.accentColor
+                    : Colors.transparent),
+            inactiveTrackColor: widget.inactiveTrackColor,
+            inactiveTrackGradientColors: widget.inactiveTrackGradientColors,
+            trackHeight: widget.trackHeight,
+            additionalActiveTrackHeight: widget.additionalActiveTrackHeight,
+            useCenteredTrackShape: widget.useCenteredTrackShape,
+            thumbColor: widget.thumbColor ?? globalTheme.accentColor,
+            valueIndicatorColor: widget.valueIndicatorColor,
+            valueIndicatorTextStyle: widget.valueIndicatorTextStyle,
+            thumbShape: widget.thumbShape,
+            overlayRadius: widget.overlayRadius,
+            thumbRadius: widget.thumbRadius,
+            onChanged: (value) {
+              _currentValue = value;
+              widget.onValueUpdated?.call(value);
+              updateState();
+            },
+            onChangeEnd: (value) {
+              num result = _currentValue ?? value;
+              if (widget._numType == NumType.i) {
+                result = (_currentValue ?? value).round();
+              }
+              widget.onValueChanged?.call(result);
+              widget.onValueSubmitted?.call(result);
+            },
+          )
+        : null;
 
-    //MARK: - slider
-    final bottom = buildSliderWidget(
-      context,
-      value,
-      label: numberStr,
-      divisions: widget.divisions,
-      minValue: minValue,
-      maxValue: maxValue,
-      activeTrackGradientColors: widget.activeTrackGradientColors,
-      activeTrackColor:
-          widget.activeTrackColor ??
-          (widget.inactiveTrackGradientColors == null
-              ? globalTheme.accentColor
-              : Colors.transparent),
-      inactiveTrackColor: widget.inactiveTrackColor,
-      inactiveTrackGradientColors: widget.inactiveTrackGradientColors,
-      trackHeight: widget.trackHeight,
-      additionalActiveTrackHeight: widget.additionalActiveTrackHeight,
-      useCenteredTrackShape: widget.useCenteredTrackShape,
-      thumbColor: widget.thumbColor ?? globalTheme.accentColor,
-      valueIndicatorColor: widget.valueIndicatorColor,
-      valueIndicatorTextStyle: widget.valueIndicatorTextStyle,
-      thumbShape: widget.thumbShape,
-      overlayRadius: widget.overlayRadius,
-      thumbRadius: widget.thumbRadius,
-      onChanged: (value) {
-        _currentValue = value;
-        widget.onValueUpdated?.call(value);
-        updateState();
-      },
-      onChangeEnd: (value) {
-        num result = _currentValue ?? value;
-        if (widget._numType == NumType.i) {
-          result = (_currentValue ?? value).round();
-        }
-        widget.onValueChanged?.call(result);
-        widget.onValueSubmitted?.call(result);
-      },
-    );
-
-    return [top, if (widget.showSlider) bottom].column()!.material();
+    return [top, bottom].column()!.material();
   }
 
   /// 通知

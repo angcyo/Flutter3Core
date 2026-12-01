@@ -196,7 +196,7 @@ abstract class BaseCharPainter {
           canvas.drawRect(
             rect + offset,
             Paint()
-              ..style = PaintingStyle.stroke
+              ..style = .stroke
               ..color = Colors.purpleAccent,
           );
         }

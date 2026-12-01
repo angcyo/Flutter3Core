@@ -97,8 +97,9 @@ abstract class BaseTextPainter {
 
   //endregion ---属性---
 
-  /// 计算出来的绘制对象的边界
-  /// [initPainter]
+  /// 计算出来的绘制对象的边界, 原始数据的绘制边界
+  /// 在[BaseTextPainter.initPainter]中初始化
+  /// 自绘文本在[SingleCharTextPainter._measureCharTextOutputBounds]中会重新初始化
   @dp
   Rect _painterBounds = Rect.zero;
 
@@ -209,8 +210,8 @@ abstract class BaseTextPainter {
   /// 创建基础画笔, 用来绘制装饰线
   /// [Paint]
   Paint createBasePaint() => Paint()
-    ..strokeCap = StrokeCap.round
-    ..strokeJoin = StrokeJoin.round
+    ..strokeCap = .round
+    ..strokeJoin = .round
     ..color = textColor
     ..style = paintingStyle
     ..strokeWidth = isBold ? 1 : 0;
@@ -1110,6 +1111,22 @@ class SingleCurveCharTextPainter extends SingleCharTextPainter {
   @output
   Offset refCurveCenter = .zero;
 
+  /// 曲线文本在方向上的的偏移量
+  @dp
+  @output
+  Offset get orientationOffset => Offset(
+    orientation.isVertical
+        ? isReverseCurve
+              ? refCurveRadius
+              : -refCurveRadius
+        : 0,
+    orientation.isVertical
+        ? 0
+        : isReverseCurve
+        ? -refCurveRadius
+        : refCurveRadius,
+  );
+
   //MARK: - temp
 
   /// 曲线文本初始化
@@ -1161,20 +1178,7 @@ class SingleCurveCharTextPainter extends SingleCharTextPainter {
         ? Offset(curveCenterOffset, painterBounds.height / 2)
         : Offset(painterBounds.width / 2, curveCenterOffset);
     // 曲线参考的中心位置
-    refCurveCenter =
-        refCurveOrigin +
-        Offset(
-          orientation.isVertical
-              ? isReverseCurve
-                    ? refCurveRadius
-                    : -refCurveRadius
-              : 0,
-          orientation.isVertical
-              ? 0
-              : isReverseCurve
-              ? -refCurveRadius
-              : refCurveRadius,
-        );
+    refCurveCenter = refCurveOrigin + orientationOffset;
 
     //MARK: 1. 计算出每一行的曲线半径, 以及每个字符对应的旋转弧度和总的弧度
     for (final line in charList) {

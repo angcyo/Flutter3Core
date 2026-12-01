@@ -8,8 +8,8 @@ part of '../../flutter3_basics.dart';
 @immutable
 class CircleInfo {
   /// 判断圆心相对于 p1 -> p2 连线的位置
-  ///  1：下侧
-  /// -1：上侧
+  ///  1：右下侧 和 左上侧
+  /// -1：右上侧 和 左下侧
   ///  0：在线上
   static int getCenterSide(Offset p1, Offset p2, Offset center) {
     final cross =
@@ -20,6 +20,18 @@ class CircleInfo {
 
     // Flutter Y 轴向下，叉积为正代表屏幕坐标的右侧
     return cross > 0 ? 1 : -1;
+  }
+
+  /// 判断点 p2 是否在 p1 的上面
+  ///  1：下面
+  /// -1：上面
+  ///  0：在线上
+  static int getPointSide(Offset p1, Offset p2) {
+    return p2.dy == p1.dy
+        ? 0
+        : p2.dy < p1.dy
+        ? -1
+        : 1;
   }
 
   /// 圆心
@@ -82,7 +94,11 @@ class CircleInfo {
       midpoint.dy + direction * ny * offset,
     );
 
-    return CircleInfo(center, radius, getCenterSide(p1, p2, center));
+    return CircleInfo(
+      center,
+      radius,
+      getPointSide(p1, p2) /*getCenterSide(p1, p2, center)*/,
+    );
   }
 
   /// 已知圆周上的两个点 p1、p2，并且要求圆心的 X 坐标等于 p1.x，可以通过垂直平分线求出圆心。
@@ -109,7 +125,11 @@ class CircleInfo {
     final center = Offset(cx, cy);
     final radius = (center - p1).distance;
 
-    return CircleInfo(center, radius, getCenterSide(p1, p2, center));
+    return CircleInfo(
+      center,
+      radius,
+      getPointSide(p1, p2) /*getCenterSide(p1, p2, center)*/,
+    );
 
     /*final dx = p2.dx - p1.dx;
     final dy = p2.dy - p1.dy;

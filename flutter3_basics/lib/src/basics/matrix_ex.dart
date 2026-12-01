@@ -94,10 +94,12 @@ extension Matrix4Ex on vector.Matrix4 {
   @implementation
   double get skewZ => 0;
 
-  /// 映射一个点[Offset], 返回新的点
+  /// 映射一个点[Offset],
+  /// @return 返回新的点
   Offset mapPoint(Offset point) => MatrixUtils.transformPoint(this, point);
 
-  /// 映射一个点[Size], 返回新的大小
+  /// 映射一个点[Size],
+  /// @return 返回新的大小
   Size mapSize(Size size) {
     final offset = mapPoint(Offset(size.width, size.height));
     return Size(offset.dx, offset.dy);
