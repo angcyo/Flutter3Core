@@ -711,6 +711,9 @@ mixin IHandlePointerEventMixin {
 ///                      3:[IHandlePointerEventMixin.onPointerEvent]
 ///
 mixin PointerDispatchMixin {
+  /// 是否临时忽略派发事件, 在 up / cancel 时重置
+  bool ignorePointerEventDispatch = false;
+
   /// 事件处理客户端列表
   Set<IHandlePointerEventMixin> handleEventClientList = {};
 
@@ -749,90 +752,93 @@ mixin PointerDispatchMixin {
         "${classHash()} 记录手势[${event.pointer}] ${event.classHash()} :${pointerMap.length}",
       );*/
     }
-    final clientList = handleEventClientList
-        .where((e) => !ignoreClientHandlePointer(e, event))
-        .clone();
 
-    //1:dispatchPointerEvent
-    for (final element in clientList) {
-      element.dispatchPointerEvent(this, event);
-    }
-
-    //2:interceptPointerEvent
     bool handled = false;
-    if (interceptHandleTarget != null &&
-        !interceptHandleTarget!.ignoreEventHandle) {
-      if (interceptHandleTarget!.ignoreEventHandle) {
-        //拦截器, 忽略了手势处理
-        handled = true;
-      } else {
-        handled = interceptHandleTarget!.onPointerEvent(this, event);
-        assert(() {
-          if (event.isPointerDown) {
-            l.v(
-              "手势(PointerDown)被拦截的目标处理[$handled]->${interceptHandleTarget.runtimeType}",
-            );
-          }
-          return true;
-        }());
-      }
-    } else {
+    if (!ignorePointerEventDispatch) {
+      final clientList = handleEventClientList
+          .where((e) => !ignoreClientHandlePointer(e, event))
+          .clone();
+
+      //1:dispatchPointerEvent
       for (final element in clientList) {
-        if (element.interceptPointerEvent(this, event)) {
-          //debugger();
-          interceptHandleTarget = element;
+        element.dispatchPointerEvent(this, event);
+      }
+
+      //2:interceptPointerEvent
+      if (interceptHandleTarget != null &&
+          !interceptHandleTarget!.ignoreEventHandle) {
+        if (interceptHandleTarget!.ignoreEventHandle) {
+          //拦截器, 忽略了手势处理
+          handled = true;
+        } else {
+          handled = interceptHandleTarget!.onPointerEvent(this, event);
           assert(() {
             if (event.isPointerDown) {
               l.v(
-                "手势(PointerDown)被新拦截目标->${interceptHandleTarget.runtimeType}",
+                "手势(PointerDown)被拦截的目标处理[$handled]->${interceptHandleTarget.runtimeType}",
               );
             }
             return true;
           }());
-          if (!element.ignoreEventHandle) {
-            handled = element.onPointerEvent(this, event);
+        }
+      } else {
+        for (final element in clientList) {
+          if (element.interceptPointerEvent(this, event)) {
+            //debugger();
+            interceptHandleTarget = element;
             assert(() {
               if (event.isPointerDown) {
                 l.v(
-                  "手势(PointerDown)被新目标处理[$handled]->${interceptHandleTarget.runtimeType}",
+                  "手势(PointerDown)被新拦截目标->${interceptHandleTarget.runtimeType}",
                 );
               }
               return true;
             }());
-            break;
+            if (!element.ignoreEventHandle) {
+              handled = element.onPointerEvent(this, event);
+              assert(() {
+                if (event.isPointerDown) {
+                  l.v(
+                    "手势(PointerDown)被新目标处理[$handled]->${interceptHandleTarget.runtimeType}",
+                  );
+                }
+                return true;
+              }());
+              break;
+            }
           }
         }
-      }
-      if (interceptHandleTarget != null && handled) {
-        //事件被拦截, 而且处理了, 则其他接收器发送取消事件
-        final cancelEvent = createPointerCancelEvent(event);
-        for (var element in clientList) {
-          if (element != interceptHandleTarget) {
-            //--dispatch
-            element.dispatchPointerEvent(this, cancelEvent);
-            //--
-            element.onPointerEvent(this, cancelEvent);
+        if (interceptHandleTarget != null && handled) {
+          //事件被拦截, 而且处理了, 则其他接收器发送取消事件
+          final cancelEvent = createPointerCancelEvent(event);
+          for (var element in clientList) {
+            if (element != interceptHandleTarget) {
+              //--dispatch
+              element.dispatchPointerEvent(this, cancelEvent);
+              //--
+              element.onPointerEvent(this, cancelEvent);
+            }
           }
         }
-      }
-      if (interceptHandleTarget == null || !handled) {
-        //3:onPointerEvent
-        for (final element in clientList) {
-          if (!element.ignoreEventHandle) {
-            handled = element.onPointerEvent(this, event);
-            /*assert(() {
+        if (interceptHandleTarget == null || !handled) {
+          //3:onPointerEvent
+          for (final element in clientList) {
+            if (!element.ignoreEventHandle) {
+              handled = element.onPointerEvent(this, event);
+              /*assert(() {
               if (event.isPointerDown) {
                 l.v("手势(PointerDown)分发轮询处理[$handled]->${element
                     .runtimeType}");
               }
               return true;
             }());*/
-            if (element.ignoreEventHandle) {
-              //此时忽略了, 则其他接收器发送取消事件
-              element.onIgnorePointerEvent(this, event);
+              if (element.ignoreEventHandle) {
+                //此时忽略了, 则其他接收器发送取消事件
+                element.onIgnorePointerEvent(this, event);
+              }
             }
+            if (handled) break;
           }
-          if (handled) break;
         }
       }
     }
@@ -854,6 +860,7 @@ mixin PointerDispatchMixin {
     if (pointerMap.isEmpty) {
       interceptHandleTarget = null;
     }
+    ignorePointerEventDispatch = false;
   }
 
   /// 添加事件处理

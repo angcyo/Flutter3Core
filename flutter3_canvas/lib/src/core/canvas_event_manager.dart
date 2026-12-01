@@ -558,7 +558,6 @@ class CanvasScaleComponent extends BaseCanvasViewBoxEventComponent
 
   @override
   void dispatchPointerEvent(PointerDispatchMixin dispatch, PointerEvent event) {
-    addDoubleTapDetectorPointerEvent(event);
     super.dispatchPointerEvent(dispatch, event);
     if (isCanvasComponentEnable && !ignoreEventHandle) {
       final pivot = canvasDelegate.canvasViewBox.toScenePoint(
@@ -610,6 +609,16 @@ class CanvasScaleComponent extends BaseCanvasViewBoxEventComponent
     }
   }
 
+  @override
+  bool interceptPointerEvent(
+    PointerDispatchMixin dispatch,
+    PointerEvent event,
+  ) {
+    addDoubleTapDetectorPointerEvent(event);
+    return super.interceptPointerEvent(dispatch, event);
+  }
+
+  /// 双击缩放画布
   @override
   bool onDoubleTapDetectorPointerEvent(PointerEvent event) {
     //debugger();

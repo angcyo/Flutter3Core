@@ -75,12 +75,12 @@ class CanvasBoundsEventComponent
   ) {
     if (axisManager.axisIntersectBounds?.contains(event.localPosition) ==
         true) {
-      if (touchType == TouchDetectorType.click) {
+      if (touchType == .click) {
         //单击
         canvasDelegate.canvasFollowManager.followCanvasContent(
           restoreDef: true,
         );
-      } else if (touchType == TouchDetectorType.doubleClick) {
+      } else if (touchType == .doubleClick) {
         //双击
         canvasDelegate.canvasFollowManager.followCanvasContent(
           restoreDef: true,
