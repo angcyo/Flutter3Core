@@ -22,11 +22,23 @@ class CircleInfo {
     return cross > 0 ? 1 : -1;
   }
 
+  /// 判断点 p2 是否在 p1 的左面
+  ///  1：右面
+  /// -1：左面
+  ///  0：在线上
+  static int getPointSideX(Offset p1, Offset p2) {
+    return p2.dx == p1.dx
+        ? 0
+        : p2.dx < p1.dx
+        ? -1
+        : 1;
+  }
+
   /// 判断点 p2 是否在 p1 的上面
   ///  1：下面
   /// -1：上面
   ///  0：在线上
-  static int getPointSide(Offset p1, Offset p2) {
+  static int getPointSideY(Offset p1, Offset p2) {
     return p2.dy == p1.dy
         ? 0
         : p2.dy < p1.dy
@@ -97,7 +109,7 @@ class CircleInfo {
     return CircleInfo(
       center,
       radius,
-      getPointSide(p1, p2) /*getCenterSide(p1, p2, center)*/,
+      getPointSideY(p1, p2) /*getCenterSide(p1, p2, center)*/,
     );
   }
 
@@ -107,6 +119,9 @@ class CircleInfo {
   /// - p1 = (x1, y1)
   /// - p2 = (x2, y2)
   /// - 圆心 c = (x1, cy)
+  ///
+  /// - [fromPointsSameX]
+  /// - [fromPointsSameY]
   factory CircleInfo.fromPointsSameX(Offset p1, Offset p2, {double? cx}) {
     cx ??= p1.dx;
     final dy = p1.dy - p2.dy;
@@ -128,7 +143,7 @@ class CircleInfo {
     return CircleInfo(
       center,
       radius,
-      getPointSide(p1, p2) /*getCenterSide(p1, p2, center)*/,
+      getPointSideY(p1, p2) /*getCenterSide(p1, p2, center)*/,
     );
 
     /*final dx = p2.dx - p1.dx;
@@ -145,5 +160,30 @@ class CircleInfo {
     final radius = sqrt(pow(center.dx - p1.dx, 2) + pow(center.dy - p1.dy, 2));
 
     return CircleInfo(center, radius);*/
+  }
+
+  /// 已知圆周上的两个点 p1、p2，并且要求圆心的 Y 坐标等于 p1.y，可以通过垂直平分线求出圆心。
+  /// - [fromPointsSameX]
+  /// - [fromPointsSameY]
+  factory CircleInfo.fromPointsSameY(Offset p1, Offset p2, {double? cy}) {
+    cy ??= p1.dy;
+    final dx = p1.dx - p2.dx;
+
+    // 两点 X 坐标相同，无法得到有限半径的唯一解
+    if (dx.abs() < 1e-10) {
+      return CircleInfo(Offset.zero, 0, 0);
+    }
+
+    final cx =
+        (pow(cy - p1.dy, 2) +
+            pow(p1.dx, 2) -
+            pow(cy - p2.dy, 2) -
+            pow(p2.dx, 2)) /
+        (2 * dx);
+
+    final center = Offset(cx, cy);
+    final radius = (center - p1).distance;
+
+    return CircleInfo(center, radius, getPointSideX(p1, p2));
   }
 }
