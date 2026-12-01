@@ -510,11 +510,28 @@ class CanvasViewBox with DiagnosticableTreeMixin, DiagnosticsMixin {
     );
   }
 
-  /// 重置画布矩阵
+  /// 重置画布矩阵, 偏移 / 缩放 会被终止
+  /// - [target] 自定义的目标矩阵
+  /// - [center] 是否将画布中心移动到场景中心
+  /// - [anim] 是否需要动画
   @api
-  void resetMatrix({Matrix4? target, bool anim = true}) {
-    target ??= Matrix4.identity();
-    changeMatrix(target, animate: anim);
+  void resetMatrix({Matrix4? target, bool center = false, bool anim = true}) {
+    if (target == null) {
+      final matrix4 = Matrix4.identity();
+      final contentFollowRectInner = canvasDelegate
+          .canvasPaintManager
+          .contentManager
+          .canvasContentFollowRectInner;
+      if (contentFollowRectInner != null) {
+        matrix4.translateTo(
+          x: (canvasBounds.width - contentFollowRectInner.width) / 2,
+          y: (canvasBounds.height - contentFollowRectInner.height) / 2,
+        );
+      }
+      changeMatrix(matrix4, animate: anim);
+    } else {
+      changeMatrix(target, animate: anim);
+    }
   }
 
   //endregion ---操作---
