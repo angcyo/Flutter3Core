@@ -71,7 +71,7 @@ class SinglePhotoDialog extends StatefulWidget {
         ? context?.showWidgetDialog(this, useRootNavigator: useRootNavigator)
         : context?.pushWidget(
             this,
-            type: .none,
+            type: .hero,
             opaque: false,
             rootNavigator: useRootNavigator,
           );

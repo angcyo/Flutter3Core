@@ -184,6 +184,6 @@ class StringBuilder {
 extension StringUtilsEx on String {
   /// 获取gravatar头像地址
   String get gravatarUrl {
-    return 'https://www.gravatar.com/avatar/$md5';
+    return 'https://www.gravatar.com/avatar/${this.md5()}';
   }
 }

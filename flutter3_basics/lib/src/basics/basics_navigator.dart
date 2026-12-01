@@ -19,6 +19,9 @@ enum TranslationType {
   /// 无动画
   none,
 
+  /// 无动画, 但是需要时间, 以便执行[Hero]动画
+  hero,
+
   /// 默认动画
   def,
 
@@ -96,6 +99,19 @@ enum TranslationType {
           opaque: opaque,
           transitionDuration: .zero,
           reverseTransitionDuration: .zero,
+          /*transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            return child;
+          },*/
+        );
+        break;
+      case .hero: //hero 动画需要时间
+        targetRoute = PageRouteBuilder(
+          pageBuilder: (context, animation, secondaryAnimation) =>
+              builder(context),
+          settings: settings,
+          opaque: opaque,
+          /*transitionDuration: .zero,
+          reverseTransitionDuration: .zero,*/
           /*transitionsBuilder: (context, animation, secondaryAnimation, child) {
             return child;
           },*/
