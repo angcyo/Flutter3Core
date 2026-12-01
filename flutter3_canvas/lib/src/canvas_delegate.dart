@@ -969,7 +969,7 @@ class CanvasDelegate with Diagnosticable implements TickerProvider {
   /// 在画布中的指定位置, 显示菜单
   /// 比如鼠标右键弹起, 显示对应的菜单
   /// [showMenus]
-  /// [showWidgetMenu]
+  /// [showWidgetMenu] 默认使用此方法
   @api
   Future<T?> showMenus<T>(
     List<Widget>? menus, {
@@ -997,6 +997,8 @@ class CanvasDelegate with Diagnosticable implements TickerProvider {
   /// 用来触发显示一个菜单路由
   /// - [showMenus]
   /// - [showWidgetMenu]
+  ///
+  /// [CanvasElementManager.handleElementPointerEvent] 中会触发
   @api
   Future<T?> showWidgetMenu<T>(
     Widget menu, {
@@ -1643,10 +1645,14 @@ class CanvasDelegate with Diagnosticable implements TickerProvider {
   /// - 可以获取选中的元素, 返回不同的菜单
   /// - 可以识别菜单锚点的位置
   ///
+  /// - [anchorPosition] 菜单锚点位置
+  /// - [selectedElements] 选中的元素列表
+  ///
   /// [canvasListeners]
   /// @return 返回菜单列表
   WidgetNullList dispatchBuildCanvasMenu({
     @viewCoordinate Offset? anchorPosition,
+    List<ElementPainter>? selectedElements,
   }) {
     List<Widget> list = [];
     _eachCanvasListener((element) {
@@ -1655,6 +1661,7 @@ class CanvasDelegate with Diagnosticable implements TickerProvider {
         canvasMenuManager,
         anchorPosition,
         list,
+        selectedElements,
       );
     });
     return list;

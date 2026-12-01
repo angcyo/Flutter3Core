@@ -830,6 +830,7 @@ class CanvasListener {
     CanvasMenuManager manager,
     @viewCoordinate Offset? anchorPosition,
     List<Widget> menus,
+    List<ElementPainter>? selectedElements,
   )?
   onBuildCanvasMenu;
 

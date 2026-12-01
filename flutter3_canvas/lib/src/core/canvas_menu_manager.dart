@@ -28,9 +28,31 @@ class CanvasMenuManager
   /// - [CanvasElementManager.handleElementPointerEvent]驱动
   @callPoint
   Widget? buildMenuWidget({@viewCoordinate Offset? anchorPosition}) {
+    final elementSelectComponent = canvasDelegate
+        .canvasElementManager
+        .canvasElementControlManager
+        .elementSelectComponent;
+
+    // 是否选中了元素, 并且在选中的元素上右键
+    final isSelectedElement =
+        elementSelectComponent.isSelectedElement &&
+        (anchorPosition == null ||
+            elementSelectComponent.elementsBounds?.contains(
+                  anchorPosition.toScenePoint(canvasDelegate.canvasViewBox),
+                ) ==
+                true);
+    final selectedElements = isSelectedElement
+        ? elementSelectComponent.children
+        : null;
     final canvasMenu = isSelectedElement
-        ? _buildElementMenuWidget(anchorPosition: anchorPosition)
-        : _buildCanvasMenuWidget(anchorPosition: anchorPosition);
+        ? _buildElementMenuWidget(
+            anchorPosition: anchorPosition,
+            selectedElements: selectedElements,
+          )
+        : _buildCanvasMenuWidget(
+            anchorPosition: anchorPosition,
+            selectedElements: selectedElements,
+          );
     return canvasMenu;
   }
 
@@ -62,14 +84,24 @@ class CanvasMenuManager
 
   /// 画布菜单, 右键菜单
   /// 构建画布相关菜单, 未选择元素时的菜单
+  ///
+  /// - [anchorPosition] 菜单锚点位置
+  /// - [selectedElements] 选中的元素列表
+  ///
   /// - [buildMenuWidget]
-  Widget? _buildCanvasMenuWidget({@viewCoordinate Offset? anchorPosition}) {
+  Widget? _buildCanvasMenuWidget({
+    @viewCoordinate Offset? anchorPosition,
+    List<ElementPainter>? selectedElements,
+  }) {
     final globalTheme = GlobalTheme.of(context);
     final enableSelect = !isEmptyElement;
     final enablePaste = !isNil(canvasKeyManager._copyElementList);
     final libRes = context?.libRes;
     //外部菜单
-    final otherMenus = canvasDelegate.dispatchBuildCanvasMenu();
+    final otherMenus = canvasDelegate.dispatchBuildCanvasMenu(
+      anchorPosition: anchorPosition,
+      selectedElements: selectedElements,
+    );
     final shortcutConfigManager =
         canvasDelegate.canvasKeyManager.shortcutConfigManager;
     return [
@@ -166,8 +198,15 @@ class CanvasMenuManager
   }
 
   /// 构建元素相关菜单, 选择了元素时的菜单
+  ///
+  /// - [anchorPosition] 菜单锚点位置
+  /// - [selectedElements] 选中的元素列表
+  ///
   /// - [buildMenuWidget]
-  Widget? _buildElementMenuWidget({@viewCoordinate Offset? anchorPosition}) {
+  Widget? _buildElementMenuWidget({
+    @viewCoordinate Offset? anchorPosition,
+    List<ElementPainter>? selectedElements,
+  }) {
     final globalConfig = GlobalConfig.of(context);
     final globalTheme = globalConfig.globalTheme;
     final libRes = context?.libRes;
@@ -193,6 +232,7 @@ class CanvasMenuManager
     //外部菜单
     final otherMenus = canvasDelegate.dispatchBuildCanvasMenu(
       anchorPosition: anchorPosition,
+      selectedElements: selectedElements,
     );
 
     final shortcutConfigManager =
