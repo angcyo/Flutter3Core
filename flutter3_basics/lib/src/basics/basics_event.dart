@@ -712,6 +712,7 @@ mixin IHandlePointerEventMixin {
 ///
 mixin PointerDispatchMixin {
   /// 是否临时忽略派发事件, 在 up / cancel 时重置
+  /// - [ignoreDispatchPointerEvent] 调用此方法控制
   bool ignorePointerEventDispatch = false;
 
   /// 事件处理客户端列表
@@ -893,6 +894,15 @@ mixin PointerDispatchMixin {
     PointerEvent event,
   ) {
     return !client.enableEventHandled;
+  }
+
+  /// - [ignorePointerEventDispatch]
+  void ignoreDispatchPointerEvent(PointerEvent event, {bool ignore = true}) {
+    if (ignore) {
+      final cancelEvent = createPointerCancelEvent(event);
+      handleDispatchEvent(cancelEvent);
+    }
+    ignorePointerEventDispatch = ignore;
   }
 }
 
