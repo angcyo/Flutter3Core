@@ -188,7 +188,11 @@ class _UndoAnnotation {
   const _UndoAnnotation([this.des = "表示当前的操作支持撤销/重做"]);
 }
 
+/// 表示当前的操作支持撤销/重做
 const supportUndo = _UndoAnnotation();
+
+/// 表示当前的操作不支持支持撤销/重做
+const noSupportUndo = _UndoAnnotation();
 
 //--
 

@@ -80,7 +80,7 @@ class CircleInfo {
   /// 半径的负值，根据 side 的正负
   double get radiusSide => side * radius;
 
-  const CircleInfo(this.center, this.radius, this.side);
+  const CircleInfo(this.center, this.radius, {this.side = 0});
 
   /// 从2个点创建
   /// - [clockwise] = true：圆弧沿 Flutter 屏幕坐标系的顺时针方向。
@@ -100,7 +100,7 @@ class CircleInfo {
     final d = sqrt(dx * dx + dy * dy);
 
     if (d < 1e-9 || sagitta <= 0) {
-      return CircleInfo(Offset.zero, 0, 0);
+      return CircleInfo(Offset.zero, 0, side: 0);
     }
 
     final s = sagitta.abs();
@@ -129,7 +129,7 @@ class CircleInfo {
     return CircleInfo(
       center,
       radius,
-      getPointSideY(p1, p2) /*getCenterSide(p1, p2, center)*/,
+      side: getPointSideY(p1, p2) /*getCenterSide(p1, p2, center)*/,
     );
   }
 
@@ -147,7 +147,7 @@ class CircleInfo {
     final dy = p1.dy - p2.dy;
 
     if (dy.abs() < 1e-10) {
-      return CircleInfo(Offset.zero, 0, 0);
+      return CircleInfo(Offset.zero, 0, side: 0);
     }
 
     final cy =
@@ -163,7 +163,7 @@ class CircleInfo {
     return CircleInfo(
       center,
       radius,
-      getPointSideY(p1, p2) /*getCenterSide(p1, p2, center)*/,
+      side: getPointSideY(p1, p2) /*getCenterSide(p1, p2, center)*/,
     );
 
     /*final dx = p2.dx - p1.dx;
@@ -191,7 +191,7 @@ class CircleInfo {
 
     // 两点 X 坐标相同，无法得到有限半径的唯一解
     if (dx.abs() < 1e-10) {
-      return CircleInfo(Offset.zero, 0, 0);
+      return CircleInfo(Offset.zero, 0, side: 0);
     }
 
     final cx =
@@ -204,7 +204,7 @@ class CircleInfo {
     final center = Offset(cx, cy);
     final radius = (center - p1).distance;
 
-    return CircleInfo(center, radius, getPointSideX(p1, p2));
+    return CircleInfo(center, radius, side: getPointSideX(p1, p2));
   }
 
   /// 固定 p1，圆心沿 center -> p1 方向移动
@@ -221,7 +221,7 @@ class CircleInfo {
     return CircleInfo(
       keepPoint + u * newRadius, // C' = P1 + u * newR
       newRadius,
-      side,
+      side: side,
     );
   }
 
