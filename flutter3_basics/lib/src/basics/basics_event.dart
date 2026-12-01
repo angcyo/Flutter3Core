@@ -352,12 +352,12 @@ extension PointerEventEx on PointerEvent {
   /// [isTrackpadEventKind]
   bool get isMouseEventKind => kind == .mouse;
 
+  /// 是否是鼠标左键
+  bool get isMouseLeftEvent =>
+      _saveMouseDownButtons && isMouseEventKind && buttons.isMouseLeft;
+
   /// 是否是鼠标左键按下, 只有在[PointerDownEvent]时才能确定
-  bool get isMouseLeftDown =>
-      _saveMouseDownButtons &&
-      isMouseEventKind &&
-      buttons.isMouseLeft &&
-      isPointerDown;
+  bool get isMouseLeftDown => isMouseLeftEvent && isPointerDown;
 
   bool get isMouseLeftUp =>
       _saveMouseDownButtons &&
@@ -365,12 +365,12 @@ extension PointerEventEx on PointerEvent {
       _mouseDownButtons.isMouseLeft &&
       isPointerUp;
 
+  /// 是否是鼠标右键
+  bool get isMouseRightEvent =>
+      _saveMouseDownButtons && isMouseEventKind && buttons.isMouseRight;
+
   /// 是否是鼠标右键按下, 只有在[PointerDownEvent]时才能确定
-  bool get isMouseRightDown =>
-      _saveMouseDownButtons &&
-      isMouseEventKind &&
-      buttons.isMouseRight &&
-      isPointerDown;
+  bool get isMouseRightDown => isMouseRightEvent && isPointerDown;
 
   bool get isMouseRightUp =>
       _saveMouseDownButtons &&
@@ -1214,7 +1214,8 @@ mixin DoubleTapDetectorMixin {
   void addDoubleTapDetectorPointerEvent(PointerEvent event) {
     final point = event.localPosition;
     final nowTime = DateTime.now();
-    if (event.isPointerDown) {
+    if (event.isPointerDown &&
+        (!event.isMouseEventKind || event.isMouseLeftEvent)) {
       isDoubleFirstTouch =
           nowTime.difference(lastDownTime) > doubleTapTime ||
           (point.dx - lastDownPoint.dx).abs() >= doubleTapThreshold ||
