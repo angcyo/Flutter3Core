@@ -256,6 +256,8 @@ class CanvasDelegate with Diagnosticable implements TickerProvider {
   bool get isPointerDown => canvasEventManager.isPointerDown;
 
   /// 元素的数量
+  /// - [elementCount]
+  /// - [allCanvasElementCount]
   int get elementCount => allElementList.size();
 
   /// 所有单元素的数量
@@ -435,6 +437,15 @@ class CanvasDelegate with Diagnosticable implements TickerProvider {
   @flagProperty
   bool? isProjectUpdated;
 
+  /// 打开工程时, 元素的数量
+  /// - [allCanvasElementCount]
+  /// - [dispatchCanvasOpenProject]驱动
+  @flagProperty
+  int? projectAllCanvasElementCount;
+
+  /// 打开的工程原本是否为空
+  bool get isProjectEmpty => (projectAllCanvasElementCount ?? 0) == 0;
+
   /// 画布数据, 用来存储自定义的数据
   @flagProperty
   final Map<String, Object?> dataMap = {};
@@ -502,6 +513,12 @@ class CanvasDelegate with Diagnosticable implements TickerProvider {
   //endregion ---core---
 
   //region ---api---
+
+  /// - [elementCount]
+  /// - [allCanvasElementCount]
+  /// [canvasMultiManager.allCanvasElementCount]
+  @api
+  int get allCanvasElementCount => canvasMultiManager.allCanvasElementCount;
 
   /// [canvasMultiManager.isAllCanvasEmpty]
   @api
@@ -1736,6 +1753,7 @@ class CanvasDelegate with Diagnosticable implements TickerProvider {
     }());
     final old = this.project;
     this.project = project;
+    projectAllCanvasElementCount = allCanvasElementCount;
     bool handle = false;
     _eachCanvasListener((element) async {
       handle =

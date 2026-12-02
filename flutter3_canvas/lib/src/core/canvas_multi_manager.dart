@@ -33,6 +33,10 @@ class CanvasMultiManager with DiagnosticableTreeMixin, DiagnosticsMixin {
   /// 当前画布是否为空
   bool get isCurrentCanvasEmpty => selectedCanvasState?.isElementEmpty == true;
 
+  /// 所有画布的加起来的元素总和
+  int get allCanvasElementCount =>
+      canvasStateList.fold(0, (pre, cur) => pre + cur.elementCount);
+
   /// 从画布中初始化数据, 此方法为了兼容测试使用
   @implementation
   void initFromCanvasDelegate({bool notify = true, bool selected = true}) {
@@ -463,8 +467,11 @@ class CanvasStateData {
   /// [UndoActionManager.redoList]
   List<UndoActionItem> redoList = [];
 
+  /// 当前画布的元素数量
+  int get elementCount => elements.length;
+
   /// 当前的画布元素是否为空
-  bool get isElementEmpty => elements.isEmpty;
+  bool get isElementEmpty => elementCount == 0;
 
   CanvasStateData({
     String? id,
