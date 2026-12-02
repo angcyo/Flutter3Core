@@ -90,6 +90,37 @@ abstract class Permissions {
 
   //endregion Wifi相关权限
 
+  //region 相机相关权限
+
+  /// 获取相机需要的权限
+  static final cameraPermissions = [Permission.camera];
+
+  /// 是否有相机权限
+  static Future<bool> hasCameraPermissions() async {
+    if (isDesktopOrWeb) {
+      return true;
+    }
+    final list = await Future.wait(cameraPermissions.map((e) => e.status));
+    assert(() {
+      l.d('[Camera]权限状态:$list');
+      return true;
+    }());
+    return list.all((element) => element.isGranted);
+  }
+
+  /// 请求相机权限
+  static Future<Map<Permission, PermissionStatus>>
+  requestCameraPermissions() async {
+    final result = await cameraPermissions.request();
+    assert(() {
+      l.d('[Camera]请求权限返回:$result');
+      return true;
+    }());
+    return result;
+  }
+
+  //endregion 相机相关权限
+
   //region 平台权限
 
   /// Android平台 忽略电池优化
