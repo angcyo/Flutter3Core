@@ -24,6 +24,8 @@ Future<PlatformFile?> pickSingleImage({
 /// 选择单个文件, 选择多个文件请使用[pickFiles]
 ///  - [PlatformFile.path]
 ///
+/// - [allowedExtensions] 允许的文件扩展名, Optionally, [allowedExtensions] might be provided (e.g. `[pdf, svg, jpg]`)..
+///
 /// @return null表示取消了选择
 Future<PlatformFile?> pickFile({
   FileType? type,
@@ -62,7 +64,7 @@ Future<PlatformFile?> pickFile({
 ///  - [PlatformFile.path]
 @allPlatformFlag
 Future<List<PlatformFile>?> pickFiles({
-  FileType type = FileType.any,
+  FileType? type,
   bool allowMultiple = true,
   String? dialogTitle,
   String? initialDirectory,
@@ -72,6 +74,7 @@ Future<List<PlatformFile>?> pickFiles({
   int? compressionQuality,
   bool lockParentWindow = true,
 }) async {
+  type ??= isNil(allowedExtensions) ? FileType.any : FileType.custom;
   final List<PlatformFile> result = allowMultiple
       ? await FilePicker.pickFiles(
           dialogTitle: dialogTitle,

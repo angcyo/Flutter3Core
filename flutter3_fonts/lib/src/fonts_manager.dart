@@ -681,6 +681,9 @@ enum FontType {
   /// 后缀
   final String suffix;
 
+  /// 扩展名, 无.
+  String get extension => suffix.substring(1);
+
   const FontType(this.suffix);
 
   static FontType? fromPath(String? path) {
