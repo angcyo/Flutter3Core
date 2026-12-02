@@ -140,17 +140,13 @@ extension PopupEx on BuildContext {
                       parentHeight) {
                 //朝底部显示, 并且移除了, 则翻转显示
                 bodyFollowerAlign = bodyFollowerAlign.flipVertical;
-                if (targetAnchor.isTop) {
-                  targetAnchor = targetAnchor.flipVertical;
-                }
+                targetAnchor = targetAnchor.flipVertical;
               } else if (bodyFollowerAlign.isLeft &&
                   anchorRect.right + childRect.width + (edgeMargin ?? 0) >
                       parentWidth) {
                 //都向左对齐, 但是左侧距离不够, 则翻转向右显示
                 bodyFollowerAlign = bodyFollowerAlign.flipHorizontal;
-                if (targetAnchor.isLeft) {
-                  targetAnchor = targetAnchor.flipHorizontal;
-                }
+                targetAnchor = targetAnchor.flipHorizontal;
               }
             }
             return AlignmentAnchorLayout.getFollowerAlignmentOffset(
