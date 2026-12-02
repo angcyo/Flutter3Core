@@ -225,7 +225,7 @@ BoxDecoration strokeDecoration({
   BuildContext? context,
   double strokeWidth = 1,
   double? radius = kDefaultBorderRadiusXX,
-  BorderStyle style = BorderStyle.solid,
+  BorderStyle style = .solid,
   double strokeAlign = BorderSide.strokeAlignInside,
   BorderSide? top,
   BorderSide? bottom,

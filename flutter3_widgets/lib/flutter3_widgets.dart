@@ -173,6 +173,7 @@ part 'src/widgets/check_widget.dart';
 part 'src/widgets/scroll_overlay_hint.dart';
 part 'src/widgets/skeleton_widget.dart';
 part 'src/widgets/group_button.dart';
+part 'src/widgets/highlight_widget.dart';
 part 'src/graffiti/graffiti.dart';
 part 'src/graffiti/graffiti_delegate.dart';
 part 'src/graffiti/graffiti_event_manager.dart';

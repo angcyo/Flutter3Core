@@ -12,7 +12,7 @@ part of '../../flutter3_widgets.dart';
 class HighlightCheckWidget extends StatefulWidget {
   /// 是否选中
   final bool checked;
-  final Widget child;
+  final Widget? child;
   final double? minWidth;
   final double? minHeight;
   final EdgeInsetsGeometry? margin;
