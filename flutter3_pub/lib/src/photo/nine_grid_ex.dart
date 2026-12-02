@@ -42,16 +42,19 @@ extension NineGridEx on Iterable<String> {
         final url = list.elementAt(index);
         return url
             .toImageWidget(
-                fit: isBigImage ? BoxFit.fitWidth : BoxFit.cover,
-                memCacheWidth: isBigImage ? null : (screenWidth / 3).ceil())
+              fit: isBigImage ? .fitWidth : .cover,
+              memCacheWidth: isBigImage ? null : (screenWidth / 3).ceil(),
+            )
             .hero(url.baseRawUrl)
             .click(() {
-          //大图预览
-          context.showPhotoPage(
-              initialIndex: index,
-              imageProviders: list.mapToList(
-                  (url) => (url as String).baseRawUrl.toImageProvider()));
-        });
+              //大图预览
+              context.showPhotoPage(
+                initialIndex: index,
+                imageProviders: list.mapToList(
+                  (url) => (url as String).baseRawUrl.toImageProvider(),
+                ),
+              );
+            });
       },
       bigImageWidth: bigImageWidth?.ceil(),
       bigImageHeight: bigImageHeight?.ceil(),

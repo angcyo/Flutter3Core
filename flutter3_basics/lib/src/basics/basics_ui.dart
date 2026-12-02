@@ -703,7 +703,7 @@ extension WidgetEx on Widget {
     PointerPanZoomUpdateEventListener? onPointerPanZoomUpdate,
     PointerPanZoomEndEventListener? onPointerPanZoomEnd,
     PointerSignalEventListener? onPointerSignal,
-    HitTestBehavior behavior = HitTestBehavior.translucent,
+    HitTestBehavior behavior = .translucent,
     //--
     void Function(PointerEvent event)? onPointerFinish /*手势结束事件*/,
   }) => enable

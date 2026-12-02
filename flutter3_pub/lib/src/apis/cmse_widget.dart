@@ -38,7 +38,7 @@ class _CmseItemWidgetState extends State<CmseItemWidget> {
                 imageProvider: bean.imgUrl?.toCacheNetworkImageProvider(),
                 heroTag: "${bean.title}_${bean.imgUrl}",
               ),
-              type: .none,
+              type: .hero,
               opaque: false,
               rootNavigator: true,
             );

@@ -40,7 +40,7 @@ class _CctvNewsItemWidgetState extends State<CctvNewsItemWidget> {
                 imageProvider: bean.image?.toCacheNetworkImageProvider(),
                 heroTag: "${bean.id}_${bean.image}",
               ),
-              type: .none,
+              type: .hero,
               opaque: false,
               rootNavigator: true,
             );
