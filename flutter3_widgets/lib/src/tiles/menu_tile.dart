@@ -417,7 +417,10 @@ class _DesktopTextMenuTileState extends State<DesktopTextMenuTile>
           if (shortcutConfig != null)
             ShortcutLabelWidget(configBean: shortcutConfig).insets(left: kH),
           //-- trailing
-          trailingWidget ?? SizedBox.fromSize(size: widget.placeholderSize),
+          trailingWidget ??
+              SizedBox.fromSize(
+                size: widget.placeholderSize / (shortcutConfig == null ? 1 : 4),
+              ),
         ]
         .row(/*mainAxisSize: .max*/)!
         .insets(vertical: kL)
