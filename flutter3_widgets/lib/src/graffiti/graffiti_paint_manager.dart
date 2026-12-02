@@ -30,7 +30,7 @@ class GraffitiPaintManager
   /// [showMagnifier]
   bool get _showMagnifier =>
       showMagnifier == true ||
-          graffitiDelegate.graffitiEventManager.pointEventHandler
+      graffitiDelegate.graffitiEventManager.pointEventHandler
           is GraffitiEraserHandler;
 
   /// 更新整个绘制区域大小, 顺便更新内容绘制区域
@@ -53,25 +53,26 @@ class GraffitiPaintManager
         return true;
       }());*/
       final paintMeta = PaintMeta(host: graffitiDelegate);
+      final graffitiElementManager = graffitiDelegate.graffitiElementManager;
+      final graffitiEventManager = graffitiDelegate.graffitiEventManager;
       //
       canvas.withClipRect(paintBounds + offset, () {
-        graffitiDelegate.graffitiElementManager
-            .paintElements(canvas, paintMeta);
+        graffitiElementManager.paintElements(canvas, paintMeta);
         if (_showMagnifier) {
           //绘制放大镜
-          final touchPointer =
-              graffitiDelegate.graffitiEventManager.currentTouchPointer;
+          final touchPointer = graffitiEventManager.currentTouchPointer;
           paintMagnifier(
-              context,
-              offset,
-              paintBounds.size,
-              touchPointer,
-              magnifierFactor,
-              magnifierSize,
-              magnifierOffset, (context, offset) {
-            graffitiDelegate.graffitiElementManager
-                .paintElements(canvas, paintMeta);
-          });
+            context,
+            offset,
+            paintBounds.size,
+            touchPointer,
+            magnifierFactor,
+            magnifierSize,
+            magnifierOffset,
+            (context, offset) {
+              graffitiElementManager.paintElements(canvas, paintMeta);
+            },
+          );
         }
       });
     });

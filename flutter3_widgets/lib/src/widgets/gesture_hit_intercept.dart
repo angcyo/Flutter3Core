@@ -6,6 +6,7 @@ part of '../../flutter3_widgets.dart';
 ///
 ///
 /// 手势命中拦截小部件, 将之后的手势全部归为己有处理.
+/// - [GestureHitInterceptBox.interceptHitBox]拦截所有事件
 ///
 /// ```
 /// final hitInterceptBox = GestureHitInterceptScope.of(context);
@@ -65,11 +66,12 @@ class GestureHitInterceptBox extends RenderProxyBox {
 
       final local = hitBox.localToGlobal(Offset.zero, ancestor: this);
       result.addWithPaintOffset(
-          offset: local,
-          position: position,
-          hitTest: (result, transformed) {
-            return hitBox.hitTest(result, position: transformed);
-          });
+        offset: local,
+        position: position,
+        hitTest: (result, transformed) {
+          return hitBox.hitTest(result, position: transformed);
+        },
+      );
       if (ignoreOtherBoxHit ?? true) {
         assert(() {
           l.v('手势命中被拦截:$hitBox position:$position');
@@ -99,10 +101,12 @@ class GestureHitInterceptBox extends RenderProxyBox {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties
-        .add(DiagnosticsProperty<bool>('ignoreOtherBoxHit', ignoreOtherBoxHit));
     properties.add(
-        DiagnosticsProperty<RenderBox>('interceptHitBox', interceptHitBox));
+      DiagnosticsProperty<bool>('ignoreOtherBoxHit', ignoreOtherBoxHit),
+    );
+    properties.add(
+      DiagnosticsProperty<RenderBox>('interceptHitBox', interceptHitBox),
+    );
   }
 }
 

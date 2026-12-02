@@ -21,14 +21,13 @@ class MagnifierLayout extends SingleChildRenderObjectWidget {
 
   @override
   RenderObject createRenderObject(BuildContext context) =>
-      MagnifierLayoutRender(
-        magnifierFactor: factor,
-        magnifierSize: size,
-      );
+      MagnifierLayoutRender(magnifierFactor: factor, magnifierSize: size);
 
   @override
   void updateRenderObject(
-      BuildContext context, MagnifierLayoutRender renderObject) {
+    BuildContext context,
+    MagnifierLayoutRender renderObject,
+  ) {
     renderObject
       ..magnifierFactor = factor
       ..magnifierSize = size
@@ -104,6 +103,7 @@ mixin MagnifierRenderMixin {
   /// [magnifierFactor] 放大倍数
   /// [magnifierSize]放大镜的大小, 直径
   /// [contentPaint] 放大镜内部的内容绘制
+  /// [alignment] 放大镜需要现在在手势位置的什么方向
   void paintMagnifier(
     PaintingContext context,
     Offset offset,
@@ -112,21 +112,31 @@ mixin MagnifierRenderMixin {
     double magnifierFactor,
     double magnifierSize,
     Offset magnifierOffset,
-    void Function(PaintingContext context, Offset offset) contentPaint,
-  ) {
+    void Function(PaintingContext context, Offset offset) contentPaint, {
+    @defInjectMark Alignment? alignment,
+  }) {
     if (touchPointer == null) {
       return;
     }
+    alignment ??= isDesktopOrWeb ? .center /*.bottomRight*/ : .topLeft;
+
+    //alignment
+    final alignmentBounds = Rect.fromCenter(
+      center: Offset(touchPointer.dx, touchPointer.dy),
+      width: magnifierSize + magnifierOffset.dx.abs(),
+      height: magnifierSize + magnifierOffset.dy.abs(),
+    );
+    final alignmentOffset = alignment.withinRect(alignmentBounds);
 
     final offsetLeft = clamp(
-      touchPointer.dx - magnifierSize / 2 + magnifierOffset.dx,
+      alignmentOffset.dx,
       offset.dx + magnifierSize / 2,
-      size.width - magnifierSize,
+      size.width - magnifierSize / 2,
     );
     final offsetTop = clamp(
-      touchPointer.dy - magnifierSize / 2 + magnifierOffset.dy,
+      alignmentOffset.dy,
       offset.dy + magnifierSize / 2,
-      size.height - magnifierSize,
+      size.height - magnifierSize / 2,
     );
 
     final translate = Matrix4.identity();
@@ -136,12 +146,14 @@ mixin MagnifierRenderMixin {
     scale.scale(magnifierFactor, magnifierFactor);
 
     final clipPath = Path()
-      ..addOval(Rect.fromLTWH(
-        -magnifierSize / 2,
-        -magnifierSize / 2,
-        magnifierSize,
-        magnifierSize,
-      ));
+      ..addOval(
+        Rect.fromLTWH(
+          -magnifierSize / 2,
+          -magnifierSize / 2,
+          magnifierSize,
+          magnifierSize,
+        ),
+      );
 
     final canvas = context.canvas;
     canvas.withTranslate(offsetLeft, offsetTop, () {
