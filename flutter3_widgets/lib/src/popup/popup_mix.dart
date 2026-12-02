@@ -49,8 +49,8 @@ extension PopupEx on BuildContext {
     @defInjectMark double? edgeMargin /*距离容器的边界距离*/,
     //--
     Alignment targetAnchor = .topRight /*对齐锚点的什么位置*/,
-    Alignment? preferredFollowerAlignment /*优先使用自身的什么位置对齐*/,
-    Alignment? followerAnchor /*对齐自身的什么位置*/,
+    Alignment? preferredFollowerAlignment /*优先使用弹窗自身的什么位置对齐*/,
+    Alignment? followerAnchor /*对齐弹窗自身的什么位置*/,
     Offset alignmentOffset = .zero /*对齐后的偏移*/,
     bool matchAnchorSize = false /*是否撑满锚点的宽度大小*/,
     Offset? matchAnchorSizeOffset /*[matchAnchorSize]时的大小补偿*/,
@@ -103,6 +103,7 @@ extension PopupEx on BuildContext {
       childOffsetCallback:
           childOffsetCallback ??
           (anchorRect, childRect) {
+            //对齐弹窗自身什么位置
             Alignment bodyFollowerAlign;
             //debugger();
             if (followerAnchor != null) {
@@ -117,18 +118,18 @@ extension PopupEx on BuildContext {
               if (anchorCx < screenCx) {
                 if (anchorCy < screenCy) {
                   //锚点在屏幕左上
-                  bodyFollowerAlign = Alignment.topRight;
+                  bodyFollowerAlign = .topRight;
                 } else {
                   //锚点在屏幕左下
-                  bodyFollowerAlign = Alignment.bottomRight;
+                  bodyFollowerAlign = .bottomRight;
                 }
               } else {
                 if (anchorCy < screenCy) {
                   //锚点在屏幕右上
-                  bodyFollowerAlign = Alignment.topLeft;
+                  bodyFollowerAlign = .topLeft;
                 } else {
                   //锚点在屏幕右下
-                  bodyFollowerAlign = Alignment.bottomLeft;
+                  bodyFollowerAlign = .bottomLeft;
                 }
               }
             }
@@ -139,12 +140,17 @@ extension PopupEx on BuildContext {
                       parentHeight) {
                 //朝底部显示, 并且移除了, 则翻转显示
                 bodyFollowerAlign = bodyFollowerAlign.flipVertical;
-                targetAnchor = targetAnchor.flipVertical;
+                if (targetAnchor.isTop) {
+                  targetAnchor = targetAnchor.flipVertical;
+                }
               } else if (bodyFollowerAlign.isLeft &&
                   anchorRect.right + childRect.width + (edgeMargin ?? 0) >
                       parentWidth) {
+                //都向左对齐, 但是左侧距离不够, 则翻转向右显示
                 bodyFollowerAlign = bodyFollowerAlign.flipHorizontal;
-                targetAnchor = targetAnchor.flipHorizontal;
+                if (targetAnchor.isLeft) {
+                  targetAnchor = targetAnchor.flipHorizontal;
+                }
               }
             }
             return AlignmentAnchorLayout.getFollowerAlignmentOffset(

@@ -31,11 +31,15 @@ class SplitButton extends StatefulWidget {
   /// - 弹出弹窗之后, 会自动进入选中状态
   final Widget? popupBodyWidget;
 
-  /// 弹窗对齐目标什么位置
+  /// 对齐锚点的什么位置
   @defInjectMark
   final Alignment? popupTargetAnchor;
 
-  /// 弹窗的什么位置对齐锚点
+  /// 强制使用弹窗自身的什么位置对齐锚点
+  @defInjectMark
+  final Alignment? popupFollowerAnchor;
+
+  /// 弹窗自身的什么位置对齐锚点
   @defInjectMark
   final Alignment? popupPreferredFollowerAlignment;
 
@@ -73,6 +77,7 @@ class SplitButton extends StatefulWidget {
     this.optionColor,
     this.popupBodyWidget,
     this.popupTargetAnchor,
+    this.popupFollowerAnchor,
     this.popupPreferredFollowerAlignment,
     this.optionTooltip,
     //--
@@ -221,6 +226,7 @@ class _SplitButtonState extends State<SplitButton> with DesktopPopupStateMixin {
         await context?.showPopupDialog(
           popupBodyWidget,
           targetAnchor: widget.popupTargetAnchor ?? .bottomCenter,
+          followerAnchor: widget.popupFollowerAnchor,
           preferredFollowerAlignment:
               widget.popupPreferredFollowerAlignment ?? .topCenter,
         );

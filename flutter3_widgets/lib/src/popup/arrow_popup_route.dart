@@ -181,7 +181,7 @@ class ArrowPopupRoute extends PopupRoute<void> with ArrowDirectionMixin {
         animation,
         animation,
         child,
-        translationType ?? TranslationType.scaleFade,
+        translationType ?? .scaleFade,
         enterScaleAlignment: enterScaleAlignment,
       );
       /*child = FadeTransition(

@@ -1336,15 +1336,15 @@ extension AlignmentEx on Alignment {
   Alignment get flipHorizontal => Alignment(-x, y);
 
   String? get name => switch (this) {
-    Alignment.topLeft => "topLeft",
-    Alignment.topCenter => "topCenter",
-    Alignment.topRight => "topRight",
-    Alignment.centerLeft => "centerLeft",
-    Alignment.center => "center",
-    Alignment.centerRight => "centerRight",
-    Alignment.bottomLeft => "bottomLeft",
-    Alignment.bottomCenter => "bottomCenter",
-    Alignment.bottomRight => "bottomRight",
+    .topLeft => "topLeft",
+    .topCenter => "topCenter",
+    .topRight => "topRight",
+    .centerLeft => "centerLeft",
+    .center => "center",
+    .centerRight => "centerRight",
+    .bottomLeft => "bottomLeft",
+    .bottomCenter => "bottomCenter",
+    .bottomRight => "bottomRight",
     _ => null,
   };
 
@@ -1352,33 +1352,33 @@ extension AlignmentEx on Alignment {
       this == AlignmentDirectional.topStart ||
       this == AlignmentDirectional.centerStart ||
       this == AlignmentDirectional.bottomStart ||
-      this == Alignment.topLeft ||
-      this == Alignment.centerLeft ||
-      this == Alignment.bottomLeft;
+      this == .topLeft ||
+      this == .centerLeft ||
+      this == .bottomLeft;
 
   bool get isRight =>
       this == AlignmentDirectional.topEnd ||
       this == AlignmentDirectional.centerEnd ||
       this == AlignmentDirectional.bottomEnd ||
-      this == Alignment.topRight ||
-      this == Alignment.centerRight ||
-      this == Alignment.bottomRight;
+      this == .topRight ||
+      this == .centerRight ||
+      this == .bottomRight;
 
   bool get isTop =>
       this == AlignmentDirectional.topStart ||
       this == AlignmentDirectional.topCenter ||
       this == AlignmentDirectional.topEnd ||
-      this == Alignment.topLeft ||
-      this == Alignment.topCenter ||
-      this == Alignment.topRight;
+      this == .topLeft ||
+      this == .topCenter ||
+      this == .topRight;
 
   bool get isBottom =>
       this == AlignmentDirectional.bottomStart ||
       this == AlignmentDirectional.bottomCenter ||
       this == AlignmentDirectional.bottomEnd ||
-      this == Alignment.bottomLeft ||
-      this == Alignment.bottomCenter ||
-      this == Alignment.bottomRight;
+      this == .bottomLeft ||
+      this == .bottomCenter ||
+      this == .bottomRight;
 
   /// 根据对齐方式, 获取偏移量
   /// [Alignment.inscribe]
@@ -1393,25 +1393,25 @@ extension AlignmentEx on Alignment {
       case AlignmentDirectional.topStart:
       case AlignmentDirectional.centerStart:
       case AlignmentDirectional.bottomStart:
-      case Alignment.topLeft:
-      case Alignment.centerLeft:
-      case Alignment.bottomLeft:
+      case .topLeft:
+      case .centerLeft:
+      case .bottomLeft:
         dx = insets?.left ?? 0;
         break;
       case AlignmentDirectional.topCenter:
       case AlignmentDirectional.center:
       case AlignmentDirectional.bottomCenter:
-      case Alignment.topCenter:
-      case Alignment.center:
-      case Alignment.bottomCenter:
+      case .topCenter:
+      case .center:
+      case .bottomCenter:
         dx = 0;
         break;
       case AlignmentDirectional.topEnd:
       case AlignmentDirectional.centerEnd:
       case AlignmentDirectional.bottomEnd:
-      case Alignment.topRight:
-      case Alignment.centerRight:
-      case Alignment.bottomRight:
+      case .topRight:
+      case .centerRight:
+      case .bottomRight:
         dx = -(insets?.right ?? 0);
         break;
     }
@@ -1420,25 +1420,25 @@ extension AlignmentEx on Alignment {
       case AlignmentDirectional.topStart:
       case AlignmentDirectional.topCenter:
       case AlignmentDirectional.topEnd:
-      case Alignment.topLeft:
-      case Alignment.topCenter:
-      case Alignment.topRight:
+      case .topLeft:
+      case .topCenter:
+      case .topRight:
         dy = insets?.top ?? 0;
         break;
       case AlignmentDirectional.centerStart:
       case AlignmentDirectional.center:
       case AlignmentDirectional.centerEnd:
-      case Alignment.centerLeft:
-      case Alignment.center:
-      case Alignment.centerRight:
+      case .centerLeft:
+      case .center:
+      case .centerRight:
         dy = 0;
         break;
       case AlignmentDirectional.bottomStart:
       case AlignmentDirectional.bottomCenter:
       case AlignmentDirectional.bottomEnd:
-      case Alignment.bottomLeft:
-      case Alignment.bottomCenter:
-      case Alignment.bottomRight:
+      case .bottomLeft:
+      case .bottomCenter:
+      case .bottomRight:
         dy = -(insets?.bottom ?? 0);
         break;
     }
