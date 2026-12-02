@@ -751,6 +751,17 @@ class ElementPainter extends IElementPainter {
 
   //region ---group---
 
+  /// 是否仅选中了当前元素
+  bool get isOnlySelectElement =>
+      isInElementSelectComponent &&
+      canvasDelegate
+              ?.canvasElementManager
+              .canvasElementControlManager
+              .elementSelectComponent
+              .children
+              ?.length ==
+          1;
+
   /// 是否在选中的元素内, 也就是是否被选中
   /// 元素是否被选中, 元素是否在元素列表中
   /// - [containsElement]
