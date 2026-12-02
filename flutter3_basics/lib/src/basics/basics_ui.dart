@@ -339,11 +339,11 @@ extension WidgetListEx on WidgetNullList {
     return (lastExtend == true || firstExtend == true)
         ? LastExtendRow(
             key: key,
-            mainAxisAlignment: mainAxisAlignment ?? MainAxisAlignment.start,
-            mainAxisSize: mainAxisSize ?? MainAxisSize.max,
-            crossAxisAlignment: crossAxisAlignment ?? CrossAxisAlignment.center,
+            mainAxisAlignment: mainAxisAlignment ?? .start,
+            mainAxisSize: mainAxisSize ?? .max,
+            crossAxisAlignment: crossAxisAlignment ?? .center,
             textDirection: textDirection,
-            verticalDirection: verticalDirection ?? VerticalDirection.down,
+            verticalDirection: verticalDirection ?? .down,
             textBaseline: textBaseline,
             spacing: gap ?? 0,
             firstExtend: firstExtend,
@@ -354,11 +354,11 @@ extension WidgetListEx on WidgetNullList {
           )
         : Row(
             key: key,
-            mainAxisAlignment: mainAxisAlignment ?? MainAxisAlignment.start,
-            mainAxisSize: mainAxisSize ?? MainAxisSize.max,
-            crossAxisAlignment: crossAxisAlignment ?? CrossAxisAlignment.center,
+            mainAxisAlignment: mainAxisAlignment ?? .start,
+            mainAxisSize: mainAxisSize ?? .max,
+            crossAxisAlignment: crossAxisAlignment ?? .center,
             textDirection: textDirection,
-            verticalDirection: verticalDirection ?? VerticalDirection.down,
+            verticalDirection: verticalDirection ?? .down,
             textBaseline: textBaseline,
             spacing: gap ?? 0,
             children: children,
@@ -3469,9 +3469,9 @@ extension WidgetEx on Widget {
     Key? key,
     Widget? before,
     Widget? after,
-    MainAxisAlignment? mainAxisAlignment = MainAxisAlignment.center,
+    MainAxisAlignment? mainAxisAlignment = .center,
     MainAxisSize? mainAxisSize, //MainAxisSize.min
-    CrossAxisAlignment? crossAxisAlignment = CrossAxisAlignment.center,
+    CrossAxisAlignment? crossAxisAlignment = .center,
     TextDirection? textDirection,
     VerticalDirection? verticalDirection,
     TextBaseline? textBaseline,
