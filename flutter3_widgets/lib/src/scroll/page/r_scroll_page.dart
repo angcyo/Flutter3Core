@@ -6,6 +6,8 @@ part of '../../../flutter3_widgets.dart';
 ///
 /// 混入一个[RScrollView]的页面, 支持`刷新/加载更多`等基础功能的页面
 ///
+/// - [RScrollPage.buildScrollPage]已兼容[AbsScrollPage]
+///
 /// [build]->[buildScrollPage]->[pageRScrollView]
 ///
 /// 重写[onLoadData]方法, 加载数据之后调用[loadDataEnd]加载界面和数据

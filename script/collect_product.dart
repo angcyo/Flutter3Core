@@ -122,6 +122,8 @@ void main(List<String> arguments) async {
   String buildFlavor = argBuildFlavor ?? "";
   String buildTypeTag = "-$buildType";
   String buildFlavorTag = "-$buildFlavor";
+  //收集符号表, 额外的文件名
+  String collectSymbolsTag = argCollectSymbols ? ".obfuscate" : "";
 
   //MARK: yaml config
 

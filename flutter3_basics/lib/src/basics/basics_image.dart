@@ -744,7 +744,8 @@ extension Uint8ListImageEx on Uint8List {
   /// `class Image extends StatefulWidget`
   Image toImageWidget({
     double scale = 1.0,
-    BoxFit? fit = BoxFit.cover,
+    BoxFit? fit = .cover,
+    double? size,
     double? width,
     double? height,
     Color? tintColor,
@@ -754,8 +755,8 @@ extension Uint8ListImageEx on Uint8List {
     this,
     scale: scale,
     fit: fit,
-    width: width,
-    height: height,
+    width: width ?? size,
+    height: height ?? size,
     color: tintColor,
     cacheWidth: memCacheWidth,
     cacheHeight: memCacheHeight,
