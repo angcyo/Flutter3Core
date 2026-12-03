@@ -78,7 +78,8 @@ class AppUpdateHandler {
   }
 
   /// 检查版本信息and显示
-  static Future checkVersionAndShow(
+  /// @return 是否有新版本
+  static Future<bool> checkVersionAndShow(
     LibAppVersionBean bean, {
     bool checkUpdate = true,
     BoolCallback? onUpdateAction,
@@ -96,6 +97,7 @@ class AppUpdateHandler {
         debugLabel: debugLabel,
       );
       onUpdateAction?.call(update);
+      return update;
     } else {
       onUpdateAction?.call(false);
     }
@@ -103,6 +105,7 @@ class AppUpdateHandler {
       l.i("当前版本信息->${$appVersionBean}");
       return true;
     }());
+    return false;
   }
 
   static List<LibAppVersionBean>? fromMarkdownList(String? markdown) {
