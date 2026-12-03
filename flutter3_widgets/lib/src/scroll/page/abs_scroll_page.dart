@@ -328,9 +328,19 @@ mixin AbsScrollPage {
   //region AppBar
 
   /// 标题更新信号
+  /// - 在[buildTitle]中使用
+  /// - [rebuildPageTitle] 重构标题
   UpdateValueNotifier? get pageTitleUpdateSignal =>
       this is RebuildPageTitleMixin
       ? (this as RebuildPageTitleMixin).titleUpdateSignal
+      : null;
+
+  /// AppBar 更新信号
+  /// - 在[buildAppBar]中使用
+  /// - [rebuildPageAppBar] 重构AppBar
+  UpdateValueNotifier? get pageAppBarUpdateSignal =>
+      this is RebuildPageAppBarMixin
+      ? (this as RebuildPageAppBarMixin).appBarUpdateSignal
       : null;
 
   /// 获取页面标题
@@ -394,6 +404,8 @@ mixin AbsScrollPage {
     rebuildPageTitle();
   }
 
+  /// - [rebuildPageTitle]
+  /// - [rebuildPageAppBar]
   @updateSignalMark
   void rebuildPageTitle() {
     assert(() {
@@ -403,6 +415,19 @@ mixin AbsScrollPage {
       return true;
     }());
     pageTitleUpdateSignal?.update();
+  }
+
+  /// - [rebuildPageTitle]
+  /// - [rebuildPageAppBar]
+  @updateSignalMark
+  void rebuildPageAppBar() {
+    assert(() {
+      if (pageAppBarUpdateSignal == null) {
+        l.w("请使用[RebuildPageAppBarMixin]安装");
+      }
+      return true;
+    }());
+    pageAppBarUpdateSignal?.update();
   }
 
   /// 是否是居中标题
@@ -560,44 +585,60 @@ mixin AbsScrollPage {
     PreferredSizeWidget? bottom,
     List<Widget>? actions,
   }) {
-    final globalConfig = GlobalConfig.of(context);
-    //debugger();
-    if (actions == null) {
-      if (trailing != null) {
-        actions = [trailing];
+    //--
+    PreferredSizeWidget? buildAppBarInner() {
+      final globalConfig = GlobalConfig.of(context);
+      //debugger();
+      if (actions == null) {
+        if (trailing != null) {
+          actions = [trailing];
+        }
       }
+      final overlayStyle = getAppBarSystemUiOverlayStyle(context);
+      final darkStatusBar = isDarkAppBar(context);
+      assert(() {
+        l.i("[${classHash()}]状态栏样式->$overlayStyle $darkStatusBar");
+        return true;
+      }());
+
+      return globalConfig.appBarBuilder(
+        context,
+        this,
+        useSliverAppBar: useSliverAppBar ?? this.useSliverAppBar(context),
+        leading: leading ?? buildAppBarLeading(context),
+        dismissal: dismissal ?? buildAppBarDismissal(context),
+        automaticallyImplyLeading: automaticallyImplyLeading,
+        title: title ?? buildTitle(context),
+        centerTitle: centerTitle ?? isCenterTitle(context),
+        actions: actions ?? buildAppBarActions(context),
+        bottom: bottom ?? buildAppBarBottom(context),
+        //阴影高度
+        elevation: elevation ?? getAppBarElevation(context),
+        scrolledUnderElevation:
+            getAppBarScrolledUnderElevation(context) ?? elevation,
+        //阴影颜色
+        shadowColor: getAppBarShadowColor(context),
+        foregroundColor: foregroundColor ?? getAppBarForegroundColor(context),
+        backgroundColor: backgroundColor ?? getAppBarBackgroundColor(context),
+        flexibleSpace: buildAppBarFlexibleSpace(context),
+        //渐变背景
+        systemOverlayStyle:
+            overlayStyle ??
+            (darkStatusBar == null ? null : (darkStatusBar ? .light : .dark)),
+      );
     }
-    final overlayStyle = getAppBarSystemUiOverlayStyle(context);
-    final darkStatusBar = isDarkAppBar(context);
-    assert(() {
-      l.i("[${classHash()}]状态栏样式->$overlayStyle $darkStatusBar");
-      return true;
-    }());
-    return globalConfig.appBarBuilder(
-      context,
-      this,
-      useSliverAppBar: useSliverAppBar ?? this.useSliverAppBar(context),
-      leading: leading ?? buildAppBarLeading(context),
-      dismissal: dismissal ?? buildAppBarDismissal(context),
-      automaticallyImplyLeading: automaticallyImplyLeading,
-      title: title ?? buildTitle(context),
-      centerTitle: centerTitle ?? isCenterTitle(context),
-      actions: actions ?? buildAppBarActions(context),
-      bottom: bottom ?? buildAppBarBottom(context),
-      //阴影高度
-      elevation: elevation ?? getAppBarElevation(context),
-      scrolledUnderElevation:
-          getAppBarScrolledUnderElevation(context) ?? elevation,
-      //阴影颜色
-      shadowColor: getAppBarShadowColor(context),
-      foregroundColor: foregroundColor ?? getAppBarForegroundColor(context),
-      backgroundColor: backgroundColor ?? getAppBarBackgroundColor(context),
-      flexibleSpace: buildAppBarFlexibleSpace(context),
-      //渐变背景
-      systemOverlayStyle:
-          overlayStyle ??
-          (darkStatusBar == null ? null : (darkStatusBar ? .light : .dark)),
-    );
+
+    //--
+    final signal = pageAppBarUpdateSignal;
+    final appBar = buildAppBarInner();
+    if (signal == null || appBar == null) {
+      return appBar;
+    } else {
+      return PreferredSize(
+        preferredSize: appBar.preferredSize,
+        child: rebuild(signal, (context, value) => buildAppBarInner()),
+      );
+    }
   }
 
   /// 构建顶部导航[AppBar]
@@ -639,7 +680,7 @@ mixin RebuildScrollChildrenMixin {
   /// [buildBody]更新的信号
   final scrollChildrenUpdateSignal = UpdateSignalNotifier<Object?>(null);
 
-  /// 重建[RScrollView]的滚动体内容
+  /// 发送更新信号
   @updateMark
   void updateScrollChildren() {
     rebuildScrollChildren();
@@ -655,7 +696,7 @@ mixin RebuildPageTitleMixin {
   /// 标题更新的信号
   final titleUpdateSignal = UpdateSignalNotifier<Object?>(null);
 
-  /// 重建[RScrollView]的滚动体内容
+  /// 发送更新信号
   @updateMark
   void updateTitle() {
     rebuildTitle();
@@ -664,5 +705,21 @@ mixin RebuildPageTitleMixin {
   @updateMark
   void rebuildTitle() {
     titleUpdateSignal.notify();
+  }
+}
+
+mixin RebuildPageAppBarMixin {
+  /// AppBar 更新的信号
+  final appBarUpdateSignal = UpdateSignalNotifier<Object?>(null);
+
+  /// 发送更新信号
+  @updateMark
+  void updateAppBar() {
+    rebuildAppBar();
+  }
+
+  @updateMark
+  void rebuildAppBar() {
+    appBarUpdateSignal.notify();
   }
 }
