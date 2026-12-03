@@ -3,6 +3,7 @@ library flutter3_code;
 import 'dart:ui';
 
 import 'package:barcode_image/barcode_image.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter3_basics/flutter3_basics.dart';
 import 'package:flutter3_code/src/image/potrace.dart';

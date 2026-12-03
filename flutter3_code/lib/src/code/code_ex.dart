@@ -244,30 +244,43 @@ extension CodeStringEx on String {
   //bool is2DCode
 
   /// 将条码内容转换成图片对象
+  /// [barcode] 条码类型
   /// [bgColor] 背景颜色, 默认透明
   /// [fgColor] 前景颜色, 默认黑色
-  /// [Barcode.qrCode]
+  /// [invertColor] 是否反转前景/背景颜色
+  /// - [Barcode.qrCode] 二维码
+  /// - [Barcode.code128] 条形码
   Future<UiImage?> toCodeImage(
     int width,
     int height,
     Barcode? barcode, {
     UiColor? bgColor,
     UiColor? fgColor,
+    bool invertColor = false,
   }) async {
     if (barcode == null) {
       return null;
     }
+    bgColor ??= invertColor ? Colors.white : Colors.transparent;
+    fgColor ??= Colors.black;
+
+    if (invertColor) {
+      final temp = bgColor;
+      bgColor = fgColor;
+      fgColor = temp;
+    }
+
     final image = img.Image(width: width, height: height, numChannels: 4);
     img.fill(
       image,
       color: img.ColorRgba8(
-        bgColor?.red ?? 0,
-        bgColor?.green ?? 0,
-        bgColor?.blue ?? 0,
-        bgColor?.alpha ?? 0,
+        bgColor.red,
+        bgColor.green,
+        bgColor.blue,
+        bgColor.alpha,
       ),
     );
-    drawBarcode(image, barcode, this, color: fgColor?.value ?? 0xff000000);
+    drawBarcode(image, barcode, this, color: fgColor.value);
     final bytes = img.encodePng(image);
     return bytes.toImage();
   }

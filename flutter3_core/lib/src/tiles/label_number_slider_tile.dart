@@ -16,6 +16,9 @@ class LabelNumberSliderTile extends StatefulWidget {
   /// label
   final String? label;
 
+  /// [label]的文本样式
+  final TextStyle? labelTextStyle;
+
   /// [labelWidget]的提示
   final String? labelTooltip;
   final Widget? labelWidget;
@@ -104,6 +107,7 @@ class LabelNumberSliderTile extends StatefulWidget {
     super.key,
     //--
     this.label,
+    this.labelTextStyle,
     this.labelTooltip,
     this.labelWidget,
     this.labelTrailingWidget,
@@ -186,6 +190,7 @@ class _LabelNumberSliderTileState extends State<LabelNumberSliderTile>
       context,
       label: widget.label,
       labelWidget: widget.labelWidget,
+      labelStyle: widget.labelTextStyle,
       labelPadding: widget.labelPadding,
     )?.tooltip(widget.labelTooltip);
 

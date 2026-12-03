@@ -244,9 +244,9 @@ class _LabelSwitchTileState extends State<LabelSwitchTile>
     );
     if (label != null && !isNil(widget.labelActions)) {
       label = [label, ...?widget.labelActions].row(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisSize: .min,
+        mainAxisAlignment: .start,
+        crossAxisAlignment: .center,
       );
     }
     return [
