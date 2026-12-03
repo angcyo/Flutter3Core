@@ -120,8 +120,8 @@ void main(List<String> arguments) async {
   }
   String buildType = argBuildType ?? "release";
   String buildFlavor = argBuildFlavor ?? "";
-  String buildTypeTag = "-$buildType";
-  String buildFlavorTag = "-$buildFlavor";
+  String buildTypeTag = buildType.isEmpty ? "" : "-$buildType";
+  String buildFlavorTag = buildFlavor.isEmpty ? "" : "-$buildFlavor";
   //收集符号表, 额外的文件名
   String collectSymbolsTag = argCollectSymbols ? ".obfuscate" : "";
 
