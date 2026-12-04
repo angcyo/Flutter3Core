@@ -148,6 +148,9 @@ class StrokeFillCheckWidget extends StatefulWidget {
   /// 是否使用波纹点击样式
   final bool useInkWell;
 
+  /// 是否激活取消选中状态
+  final bool enableCancel;
+
   const StrokeFillCheckWidget({
     super.key,
     required this.child,
@@ -161,6 +164,7 @@ class StrokeFillCheckWidget extends StatefulWidget {
     //--
     this.useInkWell = false,
     this.enableTap = true,
+    this.enableCancel = true,
     this.onTap,
     this.onLongPress,
     this.onValueChanged,
@@ -225,10 +229,13 @@ class _StrokeFillCheckWidgetState extends State<StrokeFillCheckWidget> {
           .ink(
             widget.onTap ??
                 () {
-                  setState(() {
-                    _currentValue = !_currentValue;
-                    widget.onValueChanged?.call(_currentValue);
-                  });
+                  if (!widget.enableCancel && _currentValue) {
+                  } else {
+                    setState(() {
+                      _currentValue = !_currentValue;
+                      widget.onValueChanged?.call(_currentValue);
+                    });
+                  }
                 },
             radius: borderRadius,
             decoration: decoration,
@@ -249,8 +256,11 @@ class _StrokeFillCheckWidgetState extends State<StrokeFillCheckWidget> {
           widget.onTap ??
               () {
                 setState(() {
-                  _currentValue = !_currentValue;
-                  widget.onValueChanged?.call(_currentValue);
+                  if (!widget.enableCancel && _currentValue) {
+                  } else {
+                    _currentValue = !_currentValue;
+                    widget.onValueChanged?.call(_currentValue);
+                  }
                 });
               },
           enable: widget.enableTap,
