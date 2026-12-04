@@ -153,7 +153,9 @@ dependencies:
   # https://pub.dev/packages/path
   # https://pub.dev/packages/uuid
   # https://pub.dev/packages/web
-  pasteboard: ^0.5.0
+  pasteboard: ^0.6.2
+  # https://pub.dev/packages/imclipboard
+  #imclipboard: ^0.3.3
 
 # dependency_overrides:
 

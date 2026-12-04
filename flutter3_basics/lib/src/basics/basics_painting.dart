@@ -81,23 +81,35 @@ Future<ui.Image> drawImage(
 /// 使用[Canvas]绘制图片
 /// [double.round] 四舍五入
 /// [double.ceil] 向上取整
+///
+/// - [dpr]
+/// - [devicePixelRatio]
 ui.Image drawImageSync(
   @dp Size size,
-  CanvasAction callback, [
-  double? pixelRatio,
-]) {
+  CanvasAction callback, {
+  @defInjectMark double? pixelRatio,
+  TargetPixelFormat targetFormat = .dontCare,
+}) {
   final radio = pixelRatio ?? 1;
   final width = size.width * radio;
   final height = size.height * radio;
   final ui.Picture picture = drawPicture(callback, cullSize: size);
   if (radio == 1) {
-    return picture.toImageSync(width.imageInt, height.imageInt);
+    return picture.toImageSync(
+      width.imageInt,
+      height.imageInt,
+      targetFormat: targetFormat,
+    );
   }
   final ui.Picture result = drawPicture((canvas) {
     canvas.scale(radio, radio);
     canvas.drawPicture(picture);
   }, cullSize: ui.Size(width, height));
-  return result.toImageSync(width.imageInt, height.imageInt);
+  return result.toImageSync(
+    width.imageInt,
+    height.imageInt,
+    targetFormat: targetFormat,
+  );
 }
 
 extension StringPaintEx on String {

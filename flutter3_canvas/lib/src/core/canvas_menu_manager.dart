@@ -245,6 +245,9 @@ class CanvasMenuManager
           /*element.originImage ??
                   element.painterImage ??
                   element.operateImage;*/
+          /*image?.toBase64().get((value, error) {
+            debugger();
+          });*/
           if (image != null) {
             globalConfig.writeClipboardFn?.call(context, image);
           }

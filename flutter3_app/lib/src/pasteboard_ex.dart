@@ -9,6 +9,9 @@ import 'package:pasteboard/pasteboard.dart';
 
 /// 读取剪切板中的图像
 /// available on iOS, Desktop, Web, Android
+///
+/// - [$pasteboardImage]
+/// - [$setPasteboardImage]
 Future<UiImage?> get $pasteboardImage async {
   try {
     final imageBytes = await Pasteboard.image;
@@ -25,7 +28,10 @@ Future<UiImage?> get $pasteboardImage async {
 
 /// 写入剪切板中的图像
 /// available on iOS, Android, Web
-/// - Windows 测试有效
+/// - Windows 测试有效 / 复制的[UiImage], 在粘贴时背景是黑色的
+///
+/// - [$pasteboardImage]
+/// - [$setPasteboardImage]
 Future<bool> $setPasteboardImage(UiImage? image) async {
   try {
     if (image != null) {

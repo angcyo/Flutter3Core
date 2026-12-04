@@ -273,9 +273,7 @@ extension ImageEx on UiImage {
       UiImageProvider(this, scale: scale);
 
   /// 将图片转换成base64字符串图片, 带协议头
-  Future<String?> toBase64([
-    UiImageByteFormat format = UiImageByteFormat.png,
-  ]) async {
+  Future<String?> toBase64([UiImageByteFormat format = .png]) async {
     final bytes = await toBytes(format);
     return bytes?.toBase64Image(format);
   }
@@ -284,9 +282,7 @@ extension ImageEx on UiImage {
   /// [ImageByteFormat.rawRgba]
   /// [ImageByteFormat.png]
   /// [ImageEx.toPixels]
-  Future<Uint8List?> toBytes([
-    UiImageByteFormat format = UiImageByteFormat.png,
-  ]) async {
+  Future<Uint8List?> toBytes([UiImageByteFormat format = .png]) async {
     final ByteData? byteData = await toByteData(format: format);
     return byteData?.buffer.asUint8List();
   }
@@ -296,9 +292,8 @@ extension ImageEx on UiImage {
   /// [ImageEx.toBytes]
   /// [ImageEx.toPixels]
   /// [ImageEx.toRGB565A8Pixels]
-  Future<Uint8List?> toPixels([
-    UiImageByteFormat format = UiImageByteFormat.rawRgba,
-  ]) => toBytes(format);
+  Future<Uint8List?> toPixels([UiImageByteFormat format = .rawRgba]) =>
+      toBytes(format);
 
   /// 转换成 RGB565A8 像素数据
   /// - [useAlpha] 是否使用透明度, 不使用就是 RGB565
@@ -650,7 +645,7 @@ extension ImageEx on UiImage {
         bgColor: bgColor,
         tintColor: tintColor,
       );
-    }, pixelRatio);
+    }, pixelRatio: pixelRatio);
     return image;
   }
 
@@ -784,7 +779,7 @@ extension Uint8ListImageEx on Uint8List {
   Future<ui.Image> toImageFromPixels(
     int width,
     int height, [
-    ui.PixelFormat format = ui.PixelFormat.rgba8888,
+    ui.PixelFormat format = .rgba8888,
   ]) {
     final Completer<ui.Image> completer = Completer<ui.Image>();
     ui.decodeImageFromPixels(this, width, height, format, completer.complete);
