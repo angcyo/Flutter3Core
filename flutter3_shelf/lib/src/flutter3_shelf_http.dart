@@ -50,6 +50,9 @@ class Flutter3ShelfHttp {
   /// 停止时间, 13位时间戳
   int stopTime = -1;
 
+  /// 是否启动了服务
+  bool get isStartedServer => _httpServer != null;
+
   //--
 
   /// https://raw.githubusercontent.com/dart-lang/shelf/refs/heads/master/pkgs/shelf_static/example/files/favicon.ico
@@ -447,6 +450,7 @@ class Flutter3ShelfHttp {
       await _httpServer?.close();
       startTime = 0;
       stopTime = nowTimestamp();
+      _httpServer = null;
       return true;
     } catch (e, s) {
       assert(() {

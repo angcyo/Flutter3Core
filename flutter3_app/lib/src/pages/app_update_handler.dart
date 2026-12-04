@@ -153,6 +153,7 @@ class AppUpdateHandler {
     return result;
   }
 
+  /// 判断是否在海外市场, 非中国大陆市场
   /// 海外市场（Google Play）：使用 in_app_update 插件，
   /// 调用 Google Play 官方的应用内更新 API，无需申请 `REQUEST_INSTALL_PACKAGES` 权限。
   static bool Function() isInGooglePlayFn = () =>
