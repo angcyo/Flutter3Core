@@ -785,7 +785,7 @@ class SvgBuilder {
       if (strokeWidth != null) {
         buffer.write('stroke-width="$strokeWidth" ');
       }
-    } else {
+    } else if (stroke == false) {
       buffer.write('stroke-width="0" ');
     }
   }
