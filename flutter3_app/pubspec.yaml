@@ -97,9 +97,12 @@ dependencies:
   #image_gallery_saver: ^2.0.3 #ANDROID IOS
   # https://pub.dev/packages/image_gallery_saver_plus
   # https://github.com/ArmanKT/image_gallery_saver_plus
+  # 需要配置:
+  # https://pub.dev/packages/image_gallery_saver_plus#ios
+  # https://pub.dev/packages/image_gallery_saver_plus#android
   # Minimum OS Requirements / 最小支持系统版本
   # - iOS: 13.0
-  image_gallery_saver_plus: ^5.1.1
+  # image_gallery_saver_plus: ^5.1.1
 
   # https://pub.dev/packages/flutter_install_app
   # flutter_install_app: ^1.3.0 #ANDROID IOS

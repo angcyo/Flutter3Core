@@ -17,7 +17,6 @@ import 'package:flutter3_core/flutter3_core.dart';
 import 'package:flutter3_pub/flutter3_pub.dart';
 import 'package:flutter_move_task_back/flutter_move_task_back.dart';
 import 'package:flutter_uri_to_file/flutter_uri_to_file.dart' as uri_to_file;
-import 'package:image_gallery_saver_plus/image_gallery_saver_plus.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:receive_sharing_intent_plus/receive_sharing_intent_plus.dart';
@@ -36,6 +35,7 @@ export 'package:share_plus/share_plus.dart';
 export 'src/pages/app_about_dialog.dart';
 export 'src/pages/app_update_dialog.dart';
 export 'src/pages/app_update_handler.dart';
+export 'src/image_gallery_ex.dart';
 
 //@formatter:off
 part 'src/android_app.dart';
