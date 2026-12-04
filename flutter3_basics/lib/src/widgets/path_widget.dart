@@ -134,6 +134,10 @@ class PathRenderBox extends RenderBox {
         size = constraints.constrain(pathSize);
       }
     } else {
+      assert(() {
+        l.w("pathList isEmpty!");
+        return true;
+      }());
       size = constraints.constrain(Size.zero);
       debugger();
     }
