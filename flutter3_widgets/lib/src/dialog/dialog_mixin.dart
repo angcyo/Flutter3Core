@@ -858,6 +858,9 @@ mixin DialogMixin implements TranslationTypeImpl {
     Widget? confirmWidget,
     bool invisibleCancel = false,
     bool invisibleConfirm = false,
+    //--
+    Widget? confirmBeforeWidget,
+    Widget? confirmAfterWidget,
   }) {
     final globalTheme = GlobalTheme.of(context);
     return [
@@ -876,6 +879,7 @@ mixin DialogMixin implements TranslationTypeImpl {
                 textAlign: TextAlign.center,
               ))
           .expanded(),
+      ?confirmBeforeWidget,
       ConfirmButton(
             useIcon: true,
             useThemeColor: useConfirmThemeColor,
@@ -888,6 +892,7 @@ mixin DialogMixin implements TranslationTypeImpl {
           )
           .tooltip(null, shortcut: enableConfirm ? confirmShortcutConfig : null)
           .invisible(invisible: invisibleConfirm),
+      ?confirmAfterWidget,
     ].row()!;
   }
 

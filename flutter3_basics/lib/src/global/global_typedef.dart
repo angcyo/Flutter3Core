@@ -77,6 +77,9 @@ typedef ContextValueChanged<T> = void Function(BuildContext context, T value);
 /// [ValueChanged]
 typedef DoubleValueChanged<T1, T2> = void Function(T1 value1, T2 value2);
 
+/// 三个值改变回调
+typedef ThreeValueChanged<T1, T2, T3> = void Function(T1 value1, T2 value2, T3 value3);
+
 /// [ValueCallback]
 /// [FutureOr]
 typedef FutureValueCallback<T> = FutureOr Function(T value);

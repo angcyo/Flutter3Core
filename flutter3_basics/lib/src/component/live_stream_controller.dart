@@ -40,6 +40,9 @@ class LiveStreamController<T> {
   /// 是否有监听器
   bool get hasListener => controller.hasListener;
 
+  /// 最后一个值是否为true
+  bool get isTrue => latestValue is bool && latestValue == true;
+
   LiveStreamController(
     T initialValue, {
     this.autoClearValue = false,
