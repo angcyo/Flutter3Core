@@ -304,6 +304,7 @@ class ElementPainter extends IElementPainter {
 
   String? get elementName => paintState.elementName;
 
+  /// 请使用[updatePainterName]更新此属性
   set elementName(String? name) {
     paintState.elementName = name;
   }
@@ -338,7 +339,7 @@ class ElementPainter extends IElementPainter {
       dispatchSelfPaintPropertyChanged(
         old,
         value,
-        PainterPropertyType.state,
+        .state,
         fromObj,
         fromUndoType,
       );
@@ -355,7 +356,7 @@ class ElementPainter extends IElementPainter {
     dispatchSelfPaintPropertyChanged(
       paintState,
       paintState,
-      PainterPropertyType.state,
+      .state,
       this,
       null,
     );
@@ -377,7 +378,7 @@ class ElementPainter extends IElementPainter {
       dispatchSelfPaintPropertyChanged(
         paintState,
         paintState,
-        PainterPropertyType.state,
+        .state,
         fromObj ?? this,
         null,
       );
@@ -401,7 +402,7 @@ class ElementPainter extends IElementPainter {
       dispatchSelfPaintPropertyChanged(
         paintState,
         paintState,
-        PainterPropertyType.state,
+        .state,
         fromObj ?? this,
         null,
       );
@@ -426,7 +427,7 @@ class ElementPainter extends IElementPainter {
     dispatchSelfPaintPropertyChanged(
       paintState,
       paintState,
-      PainterPropertyType.state,
+      .state,
       fromObj,
       fromUndoType,
     );
