@@ -11,6 +11,7 @@ LibLabelValueBean _$LibLabelValueBeanFromJson(Map<String, dynamic> json) =>
       label: json['label'] as String?,
       des: json['des'] as String?,
       value: (json['value'] as num?)?.toInt(),
+      strValue: json['strValue'] as String?,
       summary: json['summary'] as String?,
     )..uuid = json['uuid'] as String?;
 
@@ -21,4 +22,5 @@ Map<String, dynamic> _$LibLabelValueBeanToJson(LibLabelValueBean instance) =>
       'summary': ?instance.summary,
       'des': ?instance.des,
       'value': ?instance.value,
+      'strValue': ?instance.strValue,
     };
