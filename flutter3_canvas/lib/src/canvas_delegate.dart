@@ -1735,6 +1735,14 @@ class CanvasDelegate with Diagnosticable implements TickerProvider {
     });
   }
 
+  /// 派发画布控制状态发生改变
+  /// - [BaseControl]
+  void dispatchCanvasControlChanged(BaseControl control) {
+    _eachCanvasListener((element) {
+      element.onCanvasControlChangedAction?.call(this, control);
+    });
+  }
+
   /// 派发画布打开工程, 框架只做事件派发, 没有相关逻辑.
   /// 此方法需要主动触发, 框架不触发.
   /// 使用者可以在[CanvasListener.onCanvasOpenProject]会调用,根据项目结构信息,恢复画布状态信息.

@@ -819,7 +819,9 @@ class LockControl extends BaseControl {
     } else {
       pictureInfo = _unlockPictureInfo;
     }
-    canvasElementControlManager.canvasDelegate.refresh();
+    final canvasDelegate = canvasElementControlManager.canvasDelegate;
+    canvasDelegate.refresh();
+    canvasDelegate.dispatchCanvasControlChanged(this);
   }
 
   PictureInfo? _lockPictureInfo;

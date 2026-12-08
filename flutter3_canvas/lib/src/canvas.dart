@@ -863,6 +863,10 @@ class CanvasListener {
   final void Function(CanvasDelegate delegate, CanvasStyle style)?
   onCanvasStyleChangedAction;
 
+  /// [CanvasDelegate.dispatchCanvasStyleChanged]
+  final void Function(CanvasDelegate delegate, BaseControl control)?
+  onCanvasControlChangedAction;
+
   /// [CanvasDelegate.dispatchCanvasOpenProject]
   final Future<bool> Function(
     CanvasDelegate delegate,
@@ -930,6 +934,7 @@ class CanvasListener {
     this.onPointerEventAction,
     this.onCanvasStyleModeChangedAction,
     this.onCanvasStyleChangedAction,
+    this.onCanvasControlChangedAction,
     this.onCanvasOpenProject,
     this.onCanvasProjectUpdate,
     this.onCanvasOverlayComponentAction,
