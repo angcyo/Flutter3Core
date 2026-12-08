@@ -34,6 +34,7 @@ class TabsManagerController {
   final currentTabEntryLive = $live<TabEntryInfo?>(null);
 
   /// 当前活动的上下文, 用户自定义的数据, 框架无逻辑
+  /// - 用于存储选中标签的对应的自定义上下文
   final currentActiveContextLive = $live<Object>(null);
 
   /// 当前选中标签对应的内容上下文

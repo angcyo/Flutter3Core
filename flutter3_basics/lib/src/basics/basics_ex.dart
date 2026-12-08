@@ -2725,6 +2725,7 @@ extension ListIntEx on List<int> {
   /// [toStr]
   String get utf8Str => toStr();
 
+  /// 转成Base64字符串, 无协议头
   /// - [StringEx.fromBase64]
   /// - [ListIntEx.toBase64]
   /// - [StringEx.toBase64Bytes]
