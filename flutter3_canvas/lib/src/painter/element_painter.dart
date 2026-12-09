@@ -559,26 +559,49 @@ class ElementPainter extends IElementPainter {
   }
 
   /// 更新当前元素的边界到指定位置
-  /// 只修改[PaintProperty.left].[PaintProperty.top]
-  /// [PaintProperty.scaleX].[PaintProperty.scaleY]
+  /// 只修改
+  /// - [PaintProperty.left].[PaintProperty.top]
+  /// - [PaintProperty.scaleX].[PaintProperty.scaleY]
   @api
-  bool updateBoundsTo(@sceneCoordinate @dp Rect? bounds) {
-    if (bounds == null) {
+  bool updateBoundsTo(
+    @sceneCoordinate @dp Rect? bounds, {
+    @sceneCoordinate @dp double? left,
+    @sceneCoordinate @dp double? top,
+    @sceneCoordinate @dp double? width,
+    @sceneCoordinate @dp double? height,
+  }) {
+    if (bounds == null &&
+        left == null &&
+        top == null &&
+        width == null &&
+        height == null) {
       assert(() {
         l.d('无效的操作[updateBoundsTo]: null');
         return true;
       }());
       return false;
     }
+
     final property = paintProperty;
     if (property != null) {
       final oldBounds = property.getBounds(true);
-      final sx = bounds.width / oldBounds.width;
-      final sy = bounds.height / oldBounds.height;
+
+      final newLeft = left ?? bounds?.left ?? oldBounds.left;
+      final newTop = top ?? bounds?.top ?? oldBounds.top;
+      final newWidth = width ?? bounds?.width ?? oldBounds.width;
+      final newHeight = height ?? bounds?.height ?? oldBounds.height;
+
+      final sx = newWidth / oldBounds.width;
+      final sy = newHeight / oldBounds.height;
       final scaleMatrix = Matrix4.identity()
         ..scaleBy(sx: sx, sy: sy, anchor: oldBounds.topLeft);
       final translate = Matrix4.identity()
-        ..translate(bounds.left - oldBounds.left, bounds.top - oldBounds.top);
+        ..translateByDouble(
+          newLeft - oldBounds.left,
+          newTop - oldBounds.top,
+          0,
+          1,
+        );
       /*paintProperty = property.copyWith()
         ..applyScaleWithCenter(scaleMatrix)
         ..applyTranslate(translate);*/
@@ -604,7 +627,7 @@ class ElementPainter extends IElementPainter {
     @sceneCoordinate @dp double? height,
     //--
     @defInjectMark bool? keepAspectRatio = false,
-    Alignment anchorAlignment = Alignment.topLeft,
+    Alignment anchorAlignment = .topLeft,
   }) {
     width ??= size?.width;
     height ??= size?.height;

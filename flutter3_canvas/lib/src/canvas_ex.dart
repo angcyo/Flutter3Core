@@ -24,11 +24,15 @@ extension CanvasElementPainterIterableEx on Iterable<ElementPainter> {
   Future<UiImage?> rasterizeElement({
     Rect? elementBounds,
     EdgeInsets? extend,
+    int? maxWidth,
+    int? maxHeight,
     double? pixelRatio,
   }) => CanvasPaintManager.rasterizeElementList(
     toList(),
     elementBounds: elementBounds,
     extend: extend,
+    maxWidth: maxWidth,
+    maxHeight: maxHeight,
     pixelRatio: pixelRatio,
   );
 

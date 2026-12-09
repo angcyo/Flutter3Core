@@ -26,7 +26,7 @@ class CanvasPaintManager with DiagnosticableTreeMixin, DiagnosticsMixin {
     ElementPainter? element, {
     Rect? elementBounds,
     EdgeInsets? extend,
-    BoxFit? fit,
+    @defInjectMark BoxFit? fit /*默认 .contain*/,
     int? maxWidth,
     int? maxHeight,
     //--
@@ -75,7 +75,7 @@ class CanvasPaintManager with DiagnosticableTreeMixin, DiagnosticsMixin {
         final scale = scaleWidth ?? scaleHeight ?? 1;
         size = Size(size.width * scale, size.height * scale);
       }
-      fit ??= BoxFit.contain;
+      fit ??= .contain;
     }
     //--
     final result = await drawImage(size, (canvas) {
@@ -99,6 +99,8 @@ class CanvasPaintManager with DiagnosticableTreeMixin, DiagnosticsMixin {
     List<ElementPainter>? elements, {
     Rect? elementBounds,
     EdgeInsets? extend,
+    int? maxWidth,
+    int? maxHeight,
     double? pixelRatio,
   }) async {
     if (isNil(elements)) {
@@ -110,6 +112,8 @@ class CanvasPaintManager with DiagnosticableTreeMixin, DiagnosticsMixin {
       group,
       elementBounds: elementBounds,
       extend: extend,
+      maxWidth: maxWidth,
+      maxHeight: maxHeight,
       pixelRatio: pixelRatio,
     );
   }

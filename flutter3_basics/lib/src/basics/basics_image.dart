@@ -273,9 +273,13 @@ extension ImageEx on UiImage {
       UiImageProvider(this, scale: scale);
 
   /// 将图片转换成base64字符串图片, 带协议头
-  Future<String?> toBase64([UiImageByteFormat format = .png]) async {
+  Future<String?> toBase64({
+    UiImageByteFormat format = .png,
+    /*是否需要协议头*/
+    bool withProtocol = true,
+  }) async {
     final bytes = await toBytes(format);
-    return bytes?.toBase64Image(format);
+    return bytes?.toBase64Image(format: format, withProtocol: withProtocol);
   }
 
   /// 获取图片的字节数据(非像素数据)
@@ -416,7 +420,7 @@ extension ImageEx on UiImage {
   /// [saveToFile]
   Future<File?> saveToFilePath(
     String? filePath, {
-    UiImageByteFormat format = UiImageByteFormat.png,
+    UiImageByteFormat format = .png,
   }) async {
     if (isNil(filePath)) {
       return null;
@@ -427,7 +431,7 @@ extension ImageEx on UiImage {
   /// 保存图片到文件
   Future<File?> saveToFile(
     File? file, {
-    UiImageByteFormat format = UiImageByteFormat.png,
+    UiImageByteFormat format = .png,
   }) async {
     final Uint8List? bytes = await toBytes(format);
     if (bytes == null) {
@@ -713,8 +717,11 @@ extension ByteDataEx on ByteData {
 
   /// 转换成base64字符串图片, 带协议头
   /// [ImageStringEx.toImageFromBase64]
-  String toBase64Image([UiImageByteFormat format = UiImageByteFormat.png]) =>
-      bytes.toBase64Image(format);
+  String toBase64Image({
+    UiImageByteFormat format = .png,
+    /*是否需要协议头*/
+    bool withProtocol = true,
+  }) => bytes.toBase64Image(format: format, withProtocol: withProtocol);
 }
 
 /// [UiImageEx]
@@ -879,13 +886,24 @@ extension Uint8ListImageEx on Uint8List {
   MemoryImage toMemoryImage() => MemoryImage(this);
 
   /// 转换成base64字符串图片, 带协议头
+  /// - [withProtocol] 是否带协议头
   /// [ImageStringEx.toImageFromBase64]
-  String toBase64Image([UiImageByteFormat format = UiImageByteFormat.png]) =>
-      'data:image/${format == UiImageByteFormat.png ? "png" : "jpeg"};base64,${base64Encode(this)}';
+  String toBase64Image({
+    UiImageByteFormat format = .png,
+    /*是否需要协议头*/
+    bool withProtocol = true,
+  }) {
+    final base64 = base64Encode(this);
+    return withProtocol
+        ? 'data:image/${format == UiImageByteFormat.png ? "png" : "jpeg"};base64,$base64'
+        : base64;
+  }
 }
 
 extension ImageStringEx on String {
   /// 从Base64字符串中读取图片
+  /// - 支持带协议头
+  /// - 支持不带协议头
   /// [ByteDataEx.toBase64Image]
   Future<ui.Image> toImageFromBase64() async {
     const c = ",";

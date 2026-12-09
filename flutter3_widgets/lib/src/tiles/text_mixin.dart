@@ -248,6 +248,7 @@ mixin TextMixin {
   Widget? buildTextWidgetMixin(
     BuildContext context, {
     bool themeStyle = true,
+    bool textSelectable = false,
     bool? bold,
     EdgeInsets? padding,
     String? text,
@@ -270,7 +271,12 @@ mixin TextMixin {
     final widget =
         textWidget ??
         (text
-            ?.text(style: textStyle, textAlign: textAlign, maxLines: maxLines)
+            ?.text(
+              style: textStyle,
+              textAlign: textAlign,
+              maxLines: maxLines,
+              selectable: textSelectable,
+            )
             .constrainedBox(textConstraints)
             .paddingInsets(textPadding));
     return widget?.paddingInsets(padding);

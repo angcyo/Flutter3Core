@@ -23,6 +23,7 @@ const kPerfFileName = "perf.log"; //性能相关日志
 const kMcpFileName = "mcp.log"; //mcp相关日志
 /// 路径
 const kLogPathName = "log"; //日志存放的文件夹
+const kTempPathName = "temp"; //临时存放的文件夹
 const kConfigPathName = "config"; //配置存放的文件夹
 const kExportPathName = "export"; //导出的数据存放文件夹
 const kPrintPathName = "print"; //打印雕刻的数据存放文件夹

@@ -154,6 +154,9 @@ class LiveStreamController<T> {
     controller.addError(error);
   }
 
+  /// 所有的订阅者
+  final Set<StreamSubscription<T>> _subscriptions = {};
+
   /// 监听流
   /// - [allowBackward] 是否允许回溯, 是否发送最后一个值
   /// - [autoCancel] 当[onData]返回true时, 是否自动取消监听
@@ -181,6 +184,7 @@ class LiveStreamController<T> {
           if (autoCancel && cancel is bool && cancel) {
             //debugger();
             subscription?.cancel();
+            _subscriptions.remove(subscription);
           }
           if (autoClear) {
             add(null as dynamic);
@@ -190,14 +194,17 @@ class LiveStreamController<T> {
         onDone: onDone,
         cancelOnError: cancelOnError,
       );
+      _subscriptions.add(subscription);
       return subscription;
     } else {
-      return controller.stream.listen(
+      final subscription = controller.stream.listen(
         onData,
         onError: onError,
         onDone: onDone,
         cancelOnError: cancelOnError,
       );
+      _subscriptions.add(subscription);
+      return subscription;
     }
   }
 
@@ -210,7 +217,46 @@ class LiveStreamController<T> {
   /// 关闭流, 关闭之后不能调用[add]方法
   @callPoint
   Future<void> close() {
+    for (final subscription in _subscriptions) {
+      try {
+        subscription.cancel();
+      } catch (e) {
+        l.e(e);
+        debugger();
+      }
+    }
+    _subscriptions.clear();
     return controller.close();
+  }
+
+  /// 转换成[Future], 结果直接返回
+  /// - [waiting] 等待时长
+  /// - [justResult] 如果有数据, 是否立即返回
+  Future<T> toFuture({Duration? waiting, bool? justResult}) async {
+    final completer = Completer();
+    T? result;
+    listen(
+      (data) {
+        result = data;
+        if (!completer.isCompleted) {
+          if (waiting == null || (justResult == true && result != null)) {
+            completer.complete(result);
+            return true;
+          }
+        }
+      },
+      allowBackward: waiting != null,
+      autoCancel: true,
+      autoClear: false,
+    );
+    if (waiting != null) {
+      Timer(waiting, () {
+        if (!completer.isCompleted) {
+          completer.complete(result);
+        }
+      });
+    }
+    return await completer.future;
   }
 
   //MARK - sub

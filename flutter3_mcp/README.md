@@ -6,6 +6,8 @@ https://modelcontextprotocol.io/docs/getting-started/intro
 
 https://modelcontextprotocol.io/specification/2025-11-25
 
+https://modelcontextprotocol.io/specification/2026-07-28
+
 # MCP Inspector
 
 https://inspector.mcp-use.com/inspector

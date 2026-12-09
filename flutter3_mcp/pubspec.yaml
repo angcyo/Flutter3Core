@@ -25,8 +25,18 @@ dependencies:
     path: ../flutter3_shelf
 
   # https://pub.dev/packages/mcp_dart
+  # 支持的MCP协议规范:
+  # https://modelcontextprotocol.io/specification/2026-07-28
+  # https://github.com/leehack/mcp_dart/blob/v2.4.5/doc/server-guide.md
+  # https://pub.dev/packages/crypto
   # https://pub.dev/packages/http
-  mcp_dart: ^2.2.0
+  # https://pub.dev/packages/meta
+  mcp_dart: ^2.4.5
+
+  # https://pub.dev/packages/flutter_mcp
+  #flutter_mcp: ^2.0.2
+  # https://pub.dev/packages/mcp_server
+  #mcp_server: ^3.1.1
 
 #  # https://pub.dev/packages/dart_mcp
 #  # https://pub.dev/packages/async
