@@ -924,7 +924,8 @@ mixin RScrollPage<T extends StatefulWidget> on State<T> {
 }
 
 /// 按键刷新界面 / 快捷键刷新界面
-/// - 支持搜索布局
+/// - 支持搜索布局 [RScrollPageRefreshMixin.enableInputFilterMixin]
+///   - [RScrollPageRefreshMixin.showInputFilterOverlay] 显示搜索过滤布局
 ///
 /// # Windows
 ///   F5: 刷新界面
@@ -1053,7 +1054,7 @@ mixin RScrollPageRefreshMixin<T extends StatefulWidget> on RScrollPage<T> {
             inputFilterTextMixin = value;
             debounce(() {
               rebuildScrollView(rebuildAllTile: true);
-            });
+            }, millisecond: 600);
           },
           onKeyEvent: (node, event) {
             if (event.isEscKey) {
