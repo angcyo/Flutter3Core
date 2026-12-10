@@ -625,7 +625,8 @@ mixin IHandlePointerEventMixin {
           firstMoveEvent = null;
           isFirstEventDownInTarget = false;
         }
-      } else if (event is PointerCancelEvent) {
+      }
+      if (event is PointerCancelEvent) {
         //取消事件
         this.firstDownEvent = null;
         firstMoveEvent = null;
