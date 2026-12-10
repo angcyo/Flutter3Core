@@ -545,17 +545,17 @@ extension StringEx on String {
   }
 
   /// [Alignment]
-  Alignment get alignment {
+  Alignment? get alignment {
     return switch (this) {
-      "topLeft" => Alignment.topLeft,
-      "topCenter" => Alignment.topCenter,
-      "topRight" => Alignment.topRight,
-      "centerLeft" => Alignment.centerLeft,
-      "centerRight" => Alignment.centerRight,
-      "bottomLeft" => Alignment.bottomLeft,
-      "bottomCenter" => Alignment.bottomCenter,
-      "bottomRight" => Alignment.bottomRight,
-      _ => Alignment.center,
+      "topLeft" => .topLeft,
+      "topCenter" => .topCenter,
+      "topRight" => .topRight,
+      "centerLeft" => .centerLeft,
+      "centerRight" => .centerRight,
+      "bottomLeft" => .bottomLeft,
+      "bottomCenter" => .bottomCenter,
+      "bottomRight" => .bottomRight,
+      _ => null,
     };
   }
 
