@@ -3015,12 +3015,12 @@ extension IterableEx<E> on Iterable<E> {
   /// [IterableEx.mapToList]
   /// [ListEx.mapToList]
   List<Type> mapToList<Type>(
-    Type Function(dynamic e) toElement, {
+    Type Function(E e) toElement, {
     bool growable = false,
   }) {
     return map<Type>((e) {
       //debugger();
-      var r = toElement(e);
+      final r = toElement(e);
       return r;
     }).toList(growable: growable);
   }

@@ -336,7 +336,7 @@ class _LabelWheelTileState extends State<LabelWheelTile>
               radius: kDefaultBorderRadiusXX,
             )
             .paddingInsets(kContentPadding)
-            .ignorePointer(!showTrailingWidget);
+            .ignorePointer(ignoring: !showTrailingWidget);
 
     return [
       label,

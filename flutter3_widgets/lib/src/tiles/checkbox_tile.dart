@@ -109,52 +109,54 @@ class _CheckboxTileState extends State<CheckboxTile> with TileMixin {
   Widget build(BuildContext context) {
     final globalTheme = GlobalTheme.of(context);
     return [
-      Checkbox(
-        value: _initValue,
-        tristate: widget.tristate,
-        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        visualDensity: widget.visualDensity,
-        /*打勾时勾的颜色*/
-        checkColor: widget.checkColor,
-        activeColor: widget.activeColor ?? globalTheme.accentColor,
-        shape: widget.isCircleShape
-            ? const CircleBorder()
-            : const RoundedRectangleBorder(),
-        side: widget.normalWidth != null
-            ? WidgetStateBorderSide.resolveWith(
-                (states) {
-                  if (states.isEmpty) {
-                    return BorderSide(
-                      width: widget.normalWidth ?? 1.0,
-                      color: widget.normalColor ?? globalTheme.lineDarkColor,
-                    );
-                  }
-                  return null;
-                },
-              )
-            : null,
-        onChanged: (value) {
-          _initValue = value;
-          widget.onChanged?.call(value);
-          updateState();
-        },
-      ),
-      buildTextWidget(
-        context,
-        textWidget: widget.textWidget,
-        text: widget.text,
-        textStyle: widget.textStyle,
-        textPadding: widget.textPadding,
-      )?.expanded(enable: widget.mainAxisSize != MainAxisSize.min),
-    ]
+          Checkbox(
+            value: _initValue,
+            tristate: widget.tristate,
+            materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            visualDensity: widget.visualDensity,
+            /*打勾时勾的颜色*/
+            checkColor: widget.checkColor,
+            activeColor: widget.activeColor ?? globalTheme.accentColor,
+            shape: widget.isCircleShape
+                ? const CircleBorder()
+                : const RoundedRectangleBorder(),
+            side: widget.normalWidth != null
+                ? WidgetStateBorderSide.resolveWith((states) {
+                    if (states.isEmpty) {
+                      return BorderSide(
+                        width: widget.normalWidth ?? 1.0,
+                        color: widget.normalColor ?? globalTheme.lineDarkColor,
+                      );
+                    }
+                    return null;
+                  })
+                : null,
+            onChanged: (value) {
+              _initValue = value;
+              widget.onChanged?.call(value);
+              updateState();
+            },
+          ),
+          buildTextWidget(
+            context,
+            textWidget: widget.textWidget,
+            text: widget.text,
+            textStyle: widget.textStyle,
+            textPadding: widget.textPadding,
+          )?.expanded(enable: widget.mainAxisSize != MainAxisSize.min),
+        ]
         .row(
-            mainAxisSize: widget.mainAxisSize,
-            crossAxisAlignment: CrossAxisAlignment.center)!
+          mainAxisSize: widget.mainAxisSize,
+          crossAxisAlignment: CrossAxisAlignment.center,
+        )!
         .click(() {
-      _initValue = !_initValue!;
-      widget.onChanged?.call(_initValue);
-      updateState();
-    }).ignorePointer(!widget.enableCheckedTap && _initValue == true);
+          _initValue = !_initValue!;
+          widget.onChanged?.call(_initValue);
+          updateState();
+        })
+        .ignorePointer(
+          ignoring: !widget.enableCheckedTap && _initValue == true,
+        );
   }
 }
 
@@ -185,8 +187,9 @@ class CheckStyleWidget extends StatelessWidget {
       /*打勾时勾的颜色*/
       checkColor: checkColor,
       activeColor: activeColor ?? globalTheme.accentColor,
-      shape:
-          isCircleShape ? const CircleBorder() : const RoundedRectangleBorder(),
+      shape: isCircleShape
+          ? const CircleBorder()
+          : const RoundedRectangleBorder(),
       /*visualDensity: const VisualDensity(horizontal: 4, vertical: 4),
       materialTapTargetSize: MaterialTapTargetSize.padded,*/
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,

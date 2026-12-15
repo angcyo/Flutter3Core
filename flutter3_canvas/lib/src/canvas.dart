@@ -868,7 +868,7 @@ class CanvasListener {
   onCanvasControlChangedAction;
 
   /// [CanvasDelegate.dispatchCanvasOpenProject]
-  final Future<bool> Function(
+  final FutureOr<bool> Function(
     CanvasDelegate delegate,
     Object? from,
     Object? to,
