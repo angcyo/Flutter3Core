@@ -1,7 +1,6 @@
 library flutter3_vector;
 
 import 'dart:async';
-import 'dart:developer';
 import 'dart:math';
 import 'dart:typed_data';
 import 'dart:ui';
@@ -40,5 +39,7 @@ extension VectorStringEx on String {
   bool get isSvgContent => have("</svg>");
 
   /// 是否是svg path路径数据
-  bool get isSvgPathContent => startsWith("(m)|(M)".regex);
+  bool get isSvgPathContent =>
+      length > 8 &&
+      r'^\s*[Mm][MmZzLlHhVvCcSsQqTtAa0-9eE\s,.+\-]*$'.regex.hasMatch(this);
 }
