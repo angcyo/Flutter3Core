@@ -68,6 +68,7 @@ part 'src/isar/hive/hive_string_value.dart';
 part 'src/isar/hive/hive_value.dart';
 part 'src/isar/isar_ex.dart';
 part 'src/popup/slider_popup_dialog.dart';
+part 'src/screen/image_crop_screen.dart';
 part 'src/tiles/core_dialog_title.dart';
 part 'src/tiles/label_number_range_slider_tile.dart';
 part 'src/tiles/label_number_slider_tile.dart';

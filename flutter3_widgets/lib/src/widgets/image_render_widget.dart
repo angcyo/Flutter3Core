@@ -5,6 +5,7 @@ part of '../../flutter3_widgets.dart';
 /// @date 2024/06/22
 ///
 /// 图片渲染小部件
+/// - 用于图片裁剪界面
 class ImageRenderWidget extends SingleChildRenderObjectWidget {
   final ImageRenderController controller;
 
@@ -502,7 +503,7 @@ class ImageRenderController extends ChangeNotifier with NotifierMixin {
   }
 
   /// 获取剪切的图片
-  Future<UiImage?> cropImage() async {
+  Future<UiImage?> cropImage({double? pixelRatio}) async {
     if (_cropBounds != null) {
       final base = _baseMatrix ?? Matrix4.identity();
       final bounds = base.invertedMatrix().mapRect(_cropBounds!);
@@ -512,7 +513,12 @@ class ImageRenderController extends ChangeNotifier with NotifierMixin {
       } else {
         cropPath.addRect(bounds);
       }
-      return image?.crop(bounds, cropPath, matrix: renderMatrix);
+      return image?.crop(
+        bounds,
+        cropPath,
+        matrix: renderMatrix,
+        pixelRatio: pixelRatio,
+      );
     }
     return null;
   }

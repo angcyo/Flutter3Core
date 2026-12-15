@@ -664,6 +664,7 @@ extension ImageEx on UiImage {
     Path? clip, {
     Matrix4? matrix,
     Paint? paint,
+    double? pixelRatio,
   }) async {
     final image = await drawImage(clipRect.size, (canvas) {
       canvas.withTranslate(-clipRect.left, -clipRect.top, () {
@@ -673,7 +674,7 @@ extension ImageEx on UiImage {
           });
         });
       });
-    });
+    }, pixelRatio);
     return image;
   }
 
