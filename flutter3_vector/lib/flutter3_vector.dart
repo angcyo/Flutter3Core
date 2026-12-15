@@ -36,10 +36,15 @@ extension VectorStringEx on String {
       have("(G90)|(G91)\\s*(G20)|(G21)") || have("(G20)|(G21)\\s*(G90)|(G91)");
 
   /// 是否是svg内容
-  bool get isSvgContent => have("</svg>");
+  bool get isSvgContent {
+    final that = trim();
+    return that.length > 20 && that.have("</svg>");
+  }
 
   /// 是否是svg path路径数据
-  bool get isSvgPathContent =>
-      length > 8 &&
-      r'^\s*[Mm][MmZzLlHhVvCcSsQqTtAa0-9eE\s,.+\-]*$'.regex.hasMatch(this);
+  bool get isSvgPathContent {
+    final that = trim();
+    return that.length > 8 &&
+        r'^\s*[Mm][MmZzLlHhVvCcSsQqTtAa0-9eE\s,.+\-]*$'.regex.hasMatch(that);
+  }
 }
