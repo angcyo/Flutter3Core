@@ -148,6 +148,9 @@ extension SvgStringEx on String {
   }
 
   /// 将svg xml字符串转换成[PictureInfo]对象
+  /// - [context] 影响一些基础属性
+  ///   - [Directionality]
+  ///   - [Localizations]
   Future<PictureInfo> toStringSvgPicture({
     BuildContext? context,
     SvgTheme? theme,
@@ -162,6 +165,8 @@ extension SvgStringEx on String {
   );
 
   /// 将svg xml字符串转换成[UiImage]对象
+  ///
+  /// - [toStringSvgPicture]
   Future<UiImage> toSvgPictureImage({
     BuildContext? context,
     SvgTheme? theme,

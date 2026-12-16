@@ -15,6 +15,7 @@ Size kDefaultLoadingSize = const Size(
 WeakReference<OverlayEntry>? _currentLoadingEntryRef;
 
 /// 是否显示了加载提示
+/// - [$pauseLoadingTimeoutCheck]
 bool get $isShowLoading => _currentLoadingEntryRef?.target != null;
 
 /// 是否暂停加载提示的超时检查,

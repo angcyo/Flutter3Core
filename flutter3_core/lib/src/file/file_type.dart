@@ -172,7 +172,7 @@ extension MimeEx on String {
     return Directory(this).existsSync();
   }
 
-  /// 判断是否是svg
+  /// 判断是否是svg文件格式
   bool get isSvg {
     return toUri()?.path.toLowerCase().endsWith('.svg') == true ||
         mimeType()?.isSvgMimeType == true;
