@@ -64,6 +64,8 @@ dependencies:
   # https://pub.dev/packages/url_launcher_macos
   # https://pub.dev/packages/url_launcher_web
   # https://pub.dev/packages/url_launcher_windows
+  # 需要配置:
+  # https://pub.dev/packages/url_launcher#configuration
   url_launcher: ^6.3.2
 
   # https://pub.dev/packages/file_picker
