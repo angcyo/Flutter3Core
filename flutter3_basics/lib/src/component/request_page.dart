@@ -11,7 +11,9 @@ part of '../../flutter3_basics.dart';
 /// - 排序信息
 ///   - asc = Ascending → 升序（正序）
 ///   - desc = Descending → 降序（倒序）
-class RequestPage {
+///
+/// - [ChangeNotifier.notifyListeners] 通知分页改变
+class RequestPage extends ChangeNotifier {
   /// 默认一页请求的数量
   static var kPageSize = 20;
 
@@ -45,11 +47,18 @@ class RequestPage {
     pageRefresh();
   }
 
+  /// 页面相对于0的偏移量
+  @output
+  int get pageIndexOffset => _firstPageIndex;
+
   /// 当前请求完成的页
-  late var _currentPageIndex = firstPageIndex;
+  /// - 当前页
+  @output
+  late var currentPageIndex = firstPageIndex;
 
   /// 正在请求的页
-  @property
+  /// - 请求页
+  @output
   late var requestPageIndex = firstPageIndex;
 
   /// 每页请求的数量
@@ -64,25 +73,64 @@ class RequestPage {
   int get currentEndIndex => currentStartIndex + requestPageSize;
 
   /// 页面刷新, 重置page index
+  @api
   void pageRefresh() {
-    _currentPageIndex = firstPageIndex;
+    currentPageIndex = firstPageIndex;
     requestPageIndex = firstPageIndex;
+    notifyListeners();
   }
 
   /// 页面加载更多
+  @api
   void pageLoadMore() {
-    requestPageIndex = _currentPageIndex + 1;
+    requestPageIndex = currentPageIndex + 1;
+    notifyListeners();
   }
 
   /// 页面加载结束, 刷新结束/加载更多结束
-  void pageLoadEnd() {
-    _currentPageIndex = requestPageIndex;
+  /// - [isEmpty] 是否为空数据
+  @api
+  void pageLoadEnd({bool isEmpty = false}) {
+    if (isEmpty) {
+      requestPageIndex = currentPageIndex;
+    } else {
+      currentPageIndex = requestPageIndex;
+    }
+    notifyListeners();
+  }
+
+  /// 上一页
+  @api
+  void pagePrev() {
+    requestPageIndex = (currentPageIndex - 1).maxOf(firstPageIndex);
+    notifyListeners();
+  }
+
+  /// 下一页
+  @api
+  void pageNext() {
+    requestPageIndex = (currentPageIndex + 1).minOf(pageCount);
+    notifyListeners();
+  }
+
+  /// 指定页
+  @api
+  void pageTo(int pageIndex) {
+    requestPageIndex = pageIndex.maxOf(firstPageIndex).minOf(pageCount);
+    notifyListeners();
+  }
+
+  /// 最后一页
+  @api
+  void pageLast() {
+    requestPageIndex = pageCount;
+    notifyListeners();
   }
 
   /// 重新赋值
   void set(RequestPage page) {
     firstPageIndex = page.firstPageIndex;
-    _currentPageIndex = page._currentPageIndex;
+    currentPageIndex = page.currentPageIndex;
     requestPageIndex = page.requestPageIndex;
     requestPageSize = page.requestPageSize;
     keyPageIndex = page.keyPageIndex;
@@ -92,8 +140,11 @@ class RequestPage {
   /// 是否是第一页请求
   bool get isFirstPage => requestPageIndex <= firstPageIndex;
 
+  /// 是否是最后一页
+  bool get isLastPage => requestPageIndex >= pageCount;
+
   /// 是否是当前页, 也就是当前页的数据加载完毕了
-  bool get isCurrentPage => requestPageIndex == _currentPageIndex;
+  bool get isCurrentPage => requestPageIndex == currentPageIndex;
 
   /// -[singlePage]
   bool get isSinglePage => requestPageSize == intMaxValue;
@@ -106,18 +157,19 @@ class RequestPage {
   /// 文件分页查询
   void filePage() {
     firstPageIndex = 0;
-    _currentPageIndex = firstPageIndex;
+    currentPageIndex = firstPageIndex;
     requestPageIndex = firstPageIndex;
   }
 
   /// 单列表数据, 无加载更多
+  /// - [isSinglePage]
   void singlePage() {
     requestPageSize = intMaxValue;
   }
 
   @override
   String toString() {
-    return "首页[$firstPageIndex],当前页[$_currentPageIndex],请求页[$requestPageIndex],请求数量[$requestPageSize].";
+    return "首页[$firstPageIndex],当前页[$currentPageIndex],请求页[$requestPageIndex],请求数量[$requestPageSize].";
   }
 
   //MARK: - method
@@ -139,7 +191,7 @@ class RequestPage {
   }) {
     return RequestPage()
       ..firstPageIndex = firstPageIndex ?? this.firstPageIndex
-      .._currentPageIndex = _currentPageIndex
+      ..currentPageIndex = currentPageIndex
       ..requestPageIndex = requestPageIndex ?? this.requestPageIndex
       ..requestPageSize = requestPageSize ?? this.requestPageSize
       ..keyPageIndex = keyPageIndex ?? this.keyPageIndex
@@ -304,6 +356,22 @@ class RequestPage {
       return a.compareTo(b as T);
     }
   }
+
+  //MARK: - Pagination 分页组件
+
+  /// 数据总量
+  /// - 用来计算分页数量
+  int? total;
+
+  /// 更新数据总量, 必须调用
+  @api
+  void updatePageTotal(int? value) {
+    total = value;
+    notifyListeners();
+  }
+
+  /// 分页数量
+  int get pageCount => total == null ? 0 : (total! / requestPageSize).ceil();
 }
 
 /// 更新排序字段

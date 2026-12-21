@@ -7,6 +7,9 @@ part of '../../flutter3_widgets.dart';
 
 /// [Completer]
 ///
+/// ## 分页信息
+/// - [RScrollController.requestPage]
+///
 /// - [wrapRefreshWidget]        :实现自定义的刷新小部件
 /// - [buildAdapterStateWidget]  :实现自定义的情感图
 /// - [buildLoadMoreStateWidget] :实现自定义的加载更多
@@ -16,6 +19,9 @@ part of '../../flutter3_widgets.dart';
 class RScrollController extends ScrollController {
   /// [RScrollView.scrollType]
   RScrollType? scrollType;
+
+  /// 加载数据的触发类型
+  RLoadDataType? loadDataType;
 
   /// 用来控制刷新的key
   /// - [wrapRefreshWidget] 中使用
@@ -111,7 +117,7 @@ class RScrollController extends ScrollController {
 
   /// 状态对应的任意数据
   @tempFlag
-  dynamic _widgetStateData;
+  Object? _widgetStateData;
 
   /// 是否启用加载更多, 自动在
   /// [buildLoadMoreStateWidget]中激活
@@ -163,7 +169,7 @@ class RScrollController extends ScrollController {
         position.hasContentDimensions /*具有内容的尺寸信息*/ &&
         position.pixels >= position.maxScrollExtent /*到底了*/ ) {
       //滚动到底部了
-      if (adapterStateValue.value != .none) {
+      if (!adapterStateValue.value.isNoneState) {
         //debugger();
         assert(() {
           l.d("[${tag ?? debugLabel}]情感图状态不是[none], 忽略滚动状态监听.");
@@ -179,7 +185,7 @@ class RScrollController extends ScrollController {
         } else if (loadMoreStateValue.value == .loading) {
           //正在加载中...
           //l.d("正在加载中...忽略加载更多处理.");
-        } else if (loadMoreStateValue.value == .empty) {
+        } else if (loadMoreStateValue.value.isEmpty) {
           //没有更多数据了
           assert(() {
             l.d("[${tag ?? debugLabel}]没有更多数据了,忽略加载更多处理!");
@@ -192,7 +198,8 @@ class RScrollController extends ScrollController {
             );
             return true;
           }());
-          updateLoadMoreState(enableAutoLoadMore ? .loading : .manual);
+          loadDataType = .loadMore;
+          updateLoadMoreState(enableAutoLoadMore ? .loading : .manual, null);
         } else {
           assert(() {
             l.d(
@@ -246,6 +253,8 @@ class RScrollController extends ScrollController {
   /// 开始触发刷新, 并显示刷新头
   /// [useWidgetState] 是否使用[widgetStateValue]来触发刷新, 否则使用刷新头
   /// [state] 用来触发界面刷新
+  /// - [atTop] 刷新提示器在顶部 / 底部
+  /// - [refreshPage] 是否刷新页码
   @callPoint
   @updateMark
   void startRefresh({@defInjectMark bool? useWidgetState, bool atTop = true}) {
@@ -300,16 +309,29 @@ class RScrollController extends ScrollController {
     if (requestPage.isFirstPage) {
       //jumpTo(0); //回到顶部
       updateAdapterState(toState, stateData);
+    } else if (toState.isNoneState == loadMoreStateValue.value.isNoneState) {
+      //指定页码加载的情况
+      /*if (adapterStateValue.value != .none) {
+        adapterStateValue.value = .none;
+      }*/
+      updateAdapterState(toState, stateData);
     } else {
-      updateLoadMoreState(toState, stateData);
+      updateLoadMoreState(
+        toState,
+        stateData,
+        isDataEmpty: isNullOrEmpty(loadData),
+      );
     }
+    // 清空加载数据类型
+    loadDataType = null;
   }
 
   /// 更新情感图状态
   /// [buildAdapterStateWidget]
+  /// - [refreshPage] 是否刷新页码
   /// @return true 表示状态更新成功
   @updateMark
-  bool updateAdapterState(WidgetBuildState widgetState, [stateData]) {
+  bool updateAdapterState(WidgetBuildState widgetState, Object? stateData) {
     //debugger();
     if (adapterStateValue.value != widgetState) {
       _widgetStateData = stateData;
@@ -317,7 +339,11 @@ class RScrollController extends ScrollController {
       // 提前调用, 防止[_onRefreshStart]内有异步方法阻塞导致没有更新界面
       notifyRebuildScrollViewWidget();
       if (widgetState == .loading) {
+        loadDataType ??= .adapterState;
         _onRefreshStart();
+      } else if (widgetState.isNoneState || widgetState == .empty) {
+        requestPage.pageLoadEnd();
+        //debugger();
       }
       return true;
     } else {
@@ -329,7 +355,11 @@ class RScrollController extends ScrollController {
   /// 更新加载更多状态
   /// [buildLoadMoreStateWidget]
   @updateMark
-  bool updateLoadMoreState(WidgetBuildState widgetState, [stateData]) {
+  bool updateLoadMoreState(
+    WidgetBuildState widgetState,
+    stateData, {
+    bool? isDataEmpty,
+  }) {
     //debugger();
     //debugger(when: widgetState == .empty);
     final oldLoadMoreState = loadMoreStateValue.value;
@@ -339,14 +369,15 @@ class RScrollController extends ScrollController {
       //scrollViewUpdateSignal?.update();
       notifyRebuildLoadMoreWidget();
       if (widgetState == .loading) {
+        loadDataType = .loadMore;
         _onLoadMoreStart();
       } else if (widgetState == .none) {
         requestPage.pageLoadEnd();
         notifyRebuildScrollViewWidget();
-      } else if (widgetState == .empty) {
+      } else if (widgetState == .empty || widgetState == .noMore) {
         //无加载更多了
         //debugger();
-        requestPage.pageLoadEnd();
+        requestPage.pageLoadEnd(isEmpty: isDataEmpty == true);
         if (oldLoadMoreState.isLoading) {
           notifyRebuildScrollViewWidget();
         }
@@ -445,6 +476,7 @@ class RScrollController extends ScrollController {
               requestChangeStateFn: (_, oldWidgetState, newWidgetState) {
                 adapterStateValue.value = newWidgetState;
                 if (newWidgetState == .loading) {
+                  loadDataType = .adapterState;
                   _onRefreshStart();
                 }
                 return false;
@@ -478,6 +510,7 @@ class RScrollController extends ScrollController {
               requestChangeStateFn: (context, oldWidgetState, newWidgetState) {
                 loadMoreStateValue.value = newWidgetState;
                 if (newWidgetState == .loading) {
+                  loadDataType = .loadMore;
                   _onLoadMoreStart();
                 }
                 return false;
@@ -494,6 +527,7 @@ class RScrollController extends ScrollController {
     //debugger();
     if (refreshStateValue.value != .loading) {
       refreshStateValue.value = .loading;
+      loadDataType = .refresh;
       //这里要异步调用, 否则可能状态会被同步更改,
       //而导致没有等到await, 就结束了.
       delayCallback(() {
@@ -508,11 +542,17 @@ class RScrollController extends ScrollController {
   /// [updateAdapterState] -> [_onRefreshStart]
   /// [buildAdapterStateWidget]
   /// [_onRefresh]
+  ///
+  /// - [refreshPage] 是否刷新页码
   @property
   void _onRefreshStart() {
     //debugger();
     loadMoreStateValue.value = .none;
-    requestPage.pageRefresh();
+    if (loadDataType == .pagination) {
+      //分页加载触发的开始加载, 不刷新页码
+    } else {
+      requestPage.pageRefresh();
+    }
     onRefreshCallback?.call();
     onLoadDataCallback?.call();
   }
@@ -543,7 +583,7 @@ class RScrollController extends ScrollController {
   /// 加载更多的不同状态小部件点击事件
   @property
   dynamic _onLoadMoreBuildStateClick(WidgetBuildState state, Object? data) {
-    if (loadMoreStateValue.value == .empty) {
+    if (loadMoreStateValue.value.isEmpty) {
       //点击滚动到顶部
       scrollToTop(anim: false);
     }
@@ -568,12 +608,12 @@ class WidgetBuildStateIntercept {
       toState = .error;
     } else {
       if (isNullOrEmpty(loadData)) {
-        toState = .empty;
+        toState = requestPage.isFirstPage ? .empty : .noMore;
       } else if (loadData!.length < requestPage.requestPageSize) {
         if (requestPage.isFirstPage) {
           toState = .none;
         } else {
-          toState = .empty;
+          toState = .noMore;
         }
       } else {
         toState = .none;
@@ -581,4 +621,20 @@ class WidgetBuildStateIntercept {
     }
     return toState;
   }
+}
+
+/// 加载数据的类型
+/// - 什么方式触发的数据加载
+enum RLoadDataType {
+  /// 刷新
+  refresh,
+
+  /// 情感图状态
+  adapterState,
+
+  /// 加载更多
+  loadMore,
+
+  /// 分页组件
+  pagination,
 }

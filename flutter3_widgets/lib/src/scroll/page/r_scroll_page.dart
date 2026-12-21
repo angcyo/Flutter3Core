@@ -27,6 +27,7 @@ part of '../../../flutter3_widgets.dart';
 /// ## 分页信息
 ///
 /// - [RScrollController.requestPage]
+///   - [RScrollPage.requestPage]
 /// - [resetPage]
 /// - [singlePage]
 ///
@@ -37,6 +38,11 @@ part of '../../../flutter3_widgets.dart';
 ///
 /// ## 页面内容
 /// - [RScrollPage.pageRScrollView]
+///
+/// ## 回到顶部
+///
+/// - [RScrollPage.enablePageScrollToTop]
+/// - [RScrollPage.pageBuildScrollTopButton]
 ///
 mixin RScrollPage<T extends StatefulWidget> on State<T> {
   /// 保存最后一次[rebuildByBean]方法创建的更新信号,
@@ -82,9 +88,9 @@ mixin RScrollPage<T extends StatefulWidget> on State<T> {
     }
     if (this is BasePageChildLifecycleState) {
       //如果是在[PageView]里面, 则使用预加载
-      return WidgetBuildState.preLoading;
+      return .preLoading;
     }
-    return WidgetBuildState.loading;
+    return .loading;
   }
 
   /// 当前界面的数据, 用来放到滚动体里面
@@ -319,15 +325,18 @@ mixin RScrollPage<T extends StatefulWidget> on State<T> {
     dynamic stateData /*不同的状态, 附加的任意数据*/,
     bool handleData = true /*是否处理数据*/,
   ]) {
+    //是否重置原有页面小部件
+    final resetPageWidget =
+        requestPage.isFirstPage || scrollController.loadDataType == .pagination;
     if (handleData && loadData != null) {
       if (loadData is Iterable<Widget>) {
-        if (requestPage.isFirstPage) {
+        if (resetPageWidget) {
           pageWidgetList.clear();
         }
         pageWidgetList.addAll(loadData);
         pageWidgetCountLive <= pageWidgetList.size();
       } else if (loadData.firstOrNull is Widget) {
-        if (requestPage.isFirstPage) {
+        if (resetPageWidget) {
           pageWidgetList.clear();
         }
         pageWidgetList.addAll(loadData.cast<Widget>());
@@ -339,7 +348,7 @@ mixin RScrollPage<T extends StatefulWidget> on State<T> {
           return true;
         }());
       } else if (loadData.isEmpty) {
-        if (requestPage.isFirstPage) {
+        if (resetPageWidget) {
           pageWidgetList.clear();
         }
         pageWidgetCountLive <= pageWidgetList.size();
@@ -426,7 +435,7 @@ mixin RScrollPage<T extends StatefulWidget> on State<T> {
     //当前的状态
     final currentState = scrollController.adapterStateValue.value;
     if (currentState != state) {
-      scrollController.updateAdapterState(state);
+      scrollController.updateAdapterState(state, null);
     }
   }
 
@@ -441,7 +450,7 @@ mixin RScrollPage<T extends StatefulWidget> on State<T> {
       //已经显示了内容
     } else if (currentState == WidgetBuildState.preLoading ||
         currentState != state) {
-      scrollController.updateAdapterState(state);
+      scrollController.updateAdapterState(state, null);
     }
   }
 
@@ -523,6 +532,14 @@ mixin RScrollPage<T extends StatefulWidget> on State<T> {
   /// 是否启用返回顶部功能
   @configProperty
   bool get enablePageScrollToTop => true;
+
+  /// 是否启用分页切换组件
+  @configProperty
+  bool get enablePagePagination => isDesktopOrWeb;
+
+  /// 分页总数大于等于(>=)多少时, 显示分页组件
+  @configProperty
+  int get pageShowPaginationCount => 5;
 
   @output
   RequestPage get requestPage => scrollController.requestPage;
@@ -678,15 +695,26 @@ mixin RScrollPage<T extends StatefulWidget> on State<T> {
         itemTileWrapBuilder: itemTileWrapBuilder,
         children: wrapScrollChildren(children ?? pageWidgetList),
       );
-      if (enablePageScrollToTop) {
+      if (enablePageScrollToTop || enablePagePagination) {
         return body.stackOf(
-          rebuild(scrollController, (ctx, value) {
-            //加载2页数据后, 显示返回顶部按钮
-            final visible =
-                requestPage.requestPageIndex >= 2 &&
-                (scrollController.currentScrollPixels ?? 0) > $screenHeight / 6;
-            return pageBuildScrollTopButton(ctx, visible);
-          }),
+          [
+            if (enablePageScrollToTop)
+              rebuild(scrollController, (ctx, value) {
+                //加载2页数据后, 显示返回顶部按钮
+                final visible =
+                    requestPage.requestPageIndex >= 2 &&
+                    (scrollController.currentScrollPixels ?? 0) >
+                        $screenHeight / 6;
+                return pageBuildScrollTopButton(ctx, visible);
+              }),
+            if (enablePagePagination)
+              rebuild(requestPage, (ctx, value) {
+                //加载数据, 并且有分页信息后显示分页组件
+                final visible =
+                    requestPage.pageCount >= pageShowPaginationCount;
+                return visible ? pageBuildPagination(ctx, requestPage) : empty;
+              }),
+          ].column(crossAxisAlignment: .end)?.position(right: kX, bottom: kX),
         );
       }
       return body;
@@ -705,8 +733,24 @@ mixin RScrollPage<T extends StatefulWidget> on State<T> {
           scrollController.scrollToTop(anim: false);
         }, enable: visible)
         .card(shape: CircleBorder(), color: globalTheme.themeWhiteColor)
-        .visible(visible: visible, anim: true, maintainInteractivity: false)
-        .position(right: kX, bottom: kX);
+        .visible(visible: visible, anim: true, maintainInteractivity: false);
+  }
+
+  /// 构建分页信息组件
+  @overridePoint
+  Widget pageBuildPagination(BuildContext context, RequestPage requestPage) {
+    final globalTheme = GlobalTheme.of(context);
+    return PagePaginationWidget(
+      requestPage: requestPage,
+      onPageChanged: () {
+        //onSelfLoadDataWrap();
+        scrollController.loadDataType = .pagination;
+        startRefresh(useWidgetState: true);
+      },
+    ).card(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(45)),
+      color: globalTheme.themeWhiteColor,
+    );
   }
 
   //--

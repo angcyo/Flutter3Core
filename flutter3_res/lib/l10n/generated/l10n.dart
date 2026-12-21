@@ -884,6 +884,26 @@ class LibRes {
   String get libBackToTop {
     return Intl.message('返回顶部', name: 'libBackToTop', desc: '', args: []);
   }
+
+  /// `首页`
+  String get libFirstPage {
+    return Intl.message('首页', name: 'libFirstPage', desc: '', args: []);
+  }
+
+  /// `末页`
+  String get libLastPage {
+    return Intl.message('末页', name: 'libLastPage', desc: '', args: []);
+  }
+
+  /// `上一页`
+  String get libPrevPage {
+    return Intl.message('上一页', name: 'libPrevPage', desc: '', args: []);
+  }
+
+  /// `下一页`
+  String get libNextPage {
+    return Intl.message('下一页', name: 'libNextPage', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<LibRes> {

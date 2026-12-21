@@ -2724,7 +2724,7 @@ extension WidgetEx on Widget {
       vertical: kH,
     ),
     EdgeInsetsGeometry? padding,
-    AlignmentGeometry alignment = Alignment.center,
+    AlignmentGeometry alignment = .center,
   }) {
     return paddingInsets(margin)
         .align(alignment)

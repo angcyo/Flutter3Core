@@ -104,6 +104,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "libExternalShare": MessageLookupByLibrary.simpleMessage("External Share"),
     "libFind": MessageLookupByLibrary.simpleMessage("Find"),
     "libFinish": MessageLookupByLibrary.simpleMessage("Finish"),
+    "libFirstPage": MessageLookupByLibrary.simpleMessage("First Page"),
     "libGoDownload": MessageLookupByLibrary.simpleMessage("Go to Download"),
     "libGroup": MessageLookupByLibrary.simpleMessage("Group"),
     "libGroupElements": MessageLookupByLibrary.simpleMessage("Group Elements"),
@@ -128,6 +129,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "libInstallNow": MessageLookupByLibrary.simpleMessage("Install Now"),
     "libJustNow": MessageLookupByLibrary.simpleMessage("Just now"),
     "libKnown": MessageLookupByLibrary.simpleMessage("Got it"),
+    "libLastPage": MessageLookupByLibrary.simpleMessage("Last Page"),
     "libLatestVersion": MessageLookupByLibrary.simpleMessage(
       "You are on the latest version",
     ),
@@ -165,6 +167,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "New version available",
     ),
     "libNext": MessageLookupByLibrary.simpleMessage("Next"),
+    "libNextPage": MessageLookupByLibrary.simpleMessage("Next Page"),
     "libNextTime": MessageLookupByLibrary.simpleMessage("Remind me later"),
     "libNo": MessageLookupByLibrary.simpleMessage("No"),
     "libNotSupported": MessageLookupByLibrary.simpleMessage(
@@ -175,6 +178,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "libPasteSelectedElem": MessageLookupByLibrary.simpleMessage(
       "Paste Selected Elements",
     ),
+    "libPrevPage": MessageLookupByLibrary.simpleMessage("Previous Page"),
     "libRedo": MessageLookupByLibrary.simpleMessage("Redo"),
     "libRefresh": MessageLookupByLibrary.simpleMessage("Refresh"),
     "libRename": MessageLookupByLibrary.simpleMessage("Rename"),

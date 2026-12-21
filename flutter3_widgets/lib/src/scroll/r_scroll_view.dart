@@ -342,7 +342,7 @@ class _RScrollViewState extends State<RScrollView>
     final controller = widget.controller;
     final scrollType = controller?.scrollType ?? widget.scrollType;
     final ensureSliverItem = scrollType == .customScrollView;
-    if (controller == null || controller.adapterStateValue.value == .none) {
+    if (controller == null || controller.adapterStateValue.value.isNoneState) {
       //需要显示内容
       children = widget.childrenBuilder?.call(context) ?? widget.children;
       slivers = _buildTileList(

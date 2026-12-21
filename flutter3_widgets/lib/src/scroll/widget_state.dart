@@ -44,8 +44,11 @@ enum WidgetBuildState {
   /// 正常数据状态
   none,
 
-  /// 空数据状态/无加载更多了
+  /// 空数据状态
   empty,
+
+  /// 没有更多了
+  noMore,
 
   /// 错误状态
   error,
@@ -58,11 +61,13 @@ enum WidgetBuildState {
   final dynamic data;*/
 
   /// 是否是加载状态
-  bool get isLoading =>
-      this == WidgetBuildState.preLoading || this == WidgetBuildState.loading;
+  bool get isLoading => this == .preLoading || this == .loading;
 
   /// 是否是内容状态
-  bool get isNoneState => this == WidgetBuildState.none;
+  bool get isNoneState => this == .none || this == .noMore;
+
+  /// 是否是没有更多数据
+  bool get isEmpty => this == .empty || this == .noMore;
 }
 
 /*mixin WidgetStateMixin {
@@ -458,6 +463,20 @@ class LoadMoreStateWidgetState extends WidgetStateBuildWidgetState {
     dynamic stateData,
   ) {
     return defBuildLoadingWidget(context);
+  }
+
+  /// 无更多等同于空数据
+  @override
+  Widget? buildStateWidget(
+    BuildContext context,
+    WidgetBuildState state,
+    stateData, [
+    WidgetStateBuilder? otherBuilder,
+  ]) {
+    if (state == .noMore) {
+      return defBuildEmptyWidget(context, stateData);
+    }
+    return super.buildStateWidget(context, state, stateData, otherBuilder);
   }
 
   /// [WidgetBuildState.loading]状态

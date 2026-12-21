@@ -146,6 +146,10 @@
   "libAiImageEditTip": "This operation requires image editing capability",
   "libAiImageGenerateTip": "This operation requires image generation capability",
   "libBackToTop": "Back to Top",
+  "libFirstPage": "First Page",
+  "libLastPage": "Last Page",
+  "libPrevPage": "Previous Page",
+  "libNextPage": "Next Page",
   "@libPlaceholder": {
     "placeholders": {
       "des": {
