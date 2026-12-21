@@ -150,6 +150,7 @@
   "libLastPage": "Last Page",
   "libPrevPage": "Previous Page",
   "libNextPage": "Next Page",
+  "libIgnoreVersion": "Ignore Version",
   "@libPlaceholder": {
     "placeholders": {
       "des": {

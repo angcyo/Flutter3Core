@@ -126,6 +126,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "libIgnoreSmartAdsorption": MessageLookupByLibrary.simpleMessage(
       "Ignore adsorption",
     ),
+    "libIgnoreVersion": MessageLookupByLibrary.simpleMessage("Ignore Version"),
     "libInstallNow": MessageLookupByLibrary.simpleMessage("Install Now"),
     "libJustNow": MessageLookupByLibrary.simpleMessage("Just now"),
     "libKnown": MessageLookupByLibrary.simpleMessage("Got it"),

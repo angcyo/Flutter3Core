@@ -904,6 +904,11 @@ class LibRes {
   String get libNextPage {
     return Intl.message('下一页', name: 'libNextPage', desc: '', args: []);
   }
+
+  /// `忽略此版本`
+  String get libIgnoreVersion {
+    return Intl.message('忽略此版本', name: 'libIgnoreVersion', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<LibRes> {

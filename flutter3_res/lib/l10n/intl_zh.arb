@@ -159,6 +159,7 @@
   "libLastPage": "末页",
   "libPrevPage": "上一页",
   "libNextPage": "下一页",
+  "libIgnoreVersion": "忽略此版本",
   "@libPlaceholder": {
     "placeholders": {
       "des": {

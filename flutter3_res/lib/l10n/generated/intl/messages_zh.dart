@@ -96,6 +96,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "libHoursAgo": MessageLookupByLibrary.simpleMessage("小时前"),
     "libIgnoreLockRatio": MessageLookupByLibrary.simpleMessage("忽略锁定比例"),
     "libIgnoreSmartAdsorption": MessageLookupByLibrary.simpleMessage("忽略智能吸附"),
+    "libIgnoreVersion": MessageLookupByLibrary.simpleMessage("忽略此版本"),
     "libInstallNow": MessageLookupByLibrary.simpleMessage("立即安装"),
     "libJustNow": MessageLookupByLibrary.simpleMessage("刚刚"),
     "libKnown": MessageLookupByLibrary.simpleMessage("我知道了"),
