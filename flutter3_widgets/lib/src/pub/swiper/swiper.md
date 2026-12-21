@@ -29,3 +29,9 @@ https://pub.dev/packages/flutter_swiper_view
 - 自动播放
 
 https://pub.dev/packages/carousel_slider
+
+# smooth_page_indicator: ^3.0.0
+
+页面指示器
+
+https://pub.dev/packages/smooth_page_indicator
