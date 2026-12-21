@@ -1422,11 +1422,11 @@ class ElementPainter extends IElementPainter {
     }
     paintProperty?.let((it) {
       final bounds = it.paintBounds;
-      x ??= bounds.left;
-      y ??= bounds.top;
-      translateElement(
-        createTranslateMatrix(tx: x! - bounds.left, ty: y! - bounds.top),
-      );
+      final left = bounds.left;
+      final top = bounds.top;
+      x ??= left;
+      y ??= top;
+      translateElement(createTranslateMatrix(tx: x! - left, ty: y! - top));
     });
   }
 
