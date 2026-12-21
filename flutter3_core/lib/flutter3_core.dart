@@ -103,14 +103,16 @@ Future<void> initFlutter3Core() async {
     GlobalConfig.def.writeFileFn
         ?.call(kLFileName, kLogPathName, log)
         .catchError((error) {
-      debugPrint('写入文件调用失败: $error');
-    });
+          debugPrint('写入文件调用失败: $error');
+        });
   };
 
   // 调试输入配置系统
   registerDebugInputValueChanged((from, value) {
     return CoreDebug.parseHiveKeys(
-        value.lines(), feedback: "$from" == "SingleInputWidget");
+      value.lines(),
+      feedback: "$from" == "SingleInputWidget",
+    );
   });
 
   //--
@@ -184,7 +186,8 @@ $AssetsPngGen get corePngAssets => Assets.png;
 $AssetsSvgGen get coreSvgAssets => Assets.svg;
 
 /// [Image].[StatefulWidget]
-SvgPicture? loadCoreAssetSvgPicture(String? key, {
+SvgPicture? loadCoreAssetSvgPicture(
+  String? key, {
   String? prefix = kDefAssetsSvgPrefix,
   String? package = 'flutter3_core',
   BoxFit? fit,
@@ -193,19 +196,19 @@ SvgPicture? loadCoreAssetSvgPicture(String? key, {
   double? height,
   UiColor? tintColor,
   UiColorFilter? colorFilter,
-}) =>
-    key == null
-        ? null
-        : SvgPicture.asset(
-      key.ensurePackagePrefix(package, prefix).transformKey(),
-      fit: fit ?? BoxFit.contain,
-      width: size ?? width,
-      height: size ?? height,
-      colorFilter: colorFilter ?? tintColor?.toColorFilter(),
-    );
+}) => key == null
+    ? null
+    : SvgPicture.asset(
+        key.ensurePackagePrefix(package, prefix).transformKey(),
+        fit: fit ?? BoxFit.contain,
+        width: size ?? width,
+        height: size ?? height,
+        colorFilter: colorFilter ?? tintColor?.toColorFilter(),
+      );
 
 /// [loadAssetSvgWidget]
-Widget loadCoreSvgWidget(String key, {
+Widget loadCoreSvgWidget(
+  String key, {
   String? prefix = kDefAssetsSvgPrefix,
   String? package = 'flutter3_core',
   Color? tintColor,
@@ -214,18 +217,17 @@ Widget loadCoreSvgWidget(String key, {
   double? size,
   double? width,
   double? height,
-}) =>
-    loadAssetSvgWidget(
-      key,
-      prefix: prefix,
-      package: package,
-      tintColor: tintColor,
-      colorFilter: colorFilter,
-      size: size,
-      width: width,
-      height: height,
-      fit: fit,
-    );
+}) => loadAssetSvgWidget(
+  key,
+  prefix: prefix,
+  package: package,
+  tintColor: tintColor,
+  colorFilter: colorFilter,
+  size: size,
+  width: width,
+  height: height,
+  fit: fit,
+);
 
 /// 下一步svg图标
 SvgPicture coreNextSvgPicture({
@@ -235,19 +237,19 @@ SvgPicture coreNextSvgPicture({
   double? height,
   UiColor? tintColor,
   UiColorFilter? colorFilter,
-}) =>
-    loadCoreAssetSvgPicture(
-      Assets.svg.coreNext,
-      fit: fit,
-      size: size,
-      width: width,
-      height: height,
-      tintColor: tintColor,
-      colorFilter: colorFilter,
-    )!;
+}) => loadCoreAssetSvgPicture(
+  Assets.svg.coreNext,
+  fit: fit,
+  size: size,
+  width: width,
+  height: height,
+  tintColor: tintColor,
+  colorFilter: colorFilter,
+)!;
 
 /// [Image].[StatefulWidget]
-Image? loadCoreAssetImageWidget(String? key, {
+Image? loadCoreAssetImageWidget(
+  String? key, {
   String? prefix = kDefAssetsPngPrefix,
   String? package = 'flutter3_core',
   BoxFit? fit,
@@ -256,17 +258,16 @@ Image? loadCoreAssetImageWidget(String? key, {
   double? height,
   UiColor? color,
   UiBlendMode? colorBlendMode,
-}) =>
-    key == null
-        ? null
-        : Image.asset(
-      key.ensurePackagePrefix(package, prefix).transformKey(),
-      fit: fit,
-      width: size ?? width,
-      height: size ?? height,
-      color: color,
-      colorBlendMode: colorBlendMode,
-    );
+}) => key == null
+    ? null
+    : Image.asset(
+        key.ensurePackagePrefix(package, prefix).transformKey(),
+        fit: fit,
+        width: size ?? width,
+        height: size ?? height,
+        color: color,
+        colorBlendMode: colorBlendMode,
+      );
 
 //MARK: ---
 
@@ -278,9 +279,9 @@ bool? _libDebug;
 /// [CoreKeys.isDebugFlag]
 bool get isDebugFlag =>
     _libDebug == true ||
-        isDebugType ||
-        isDebugFlagDevice ||
-        (GlobalConfig.def.isDebugFlagFn?.call() ?? $coreKeys.isDebugFlag);
+    isDebugType ||
+    isDebugFlagDevice ||
+    (GlobalConfig.def.isDebugFlagFn?.call() ?? $coreKeys.isDebugFlag);
 
 set isDebugFlag(bool? value) {
   _libDebug = value;
@@ -303,13 +304,20 @@ class RNiceException implements Exception {
   /// 默认消息
   final String? defMessage;
 
-  RNiceException({this.message,
+  //--
+
+  /// 错误码
+  final int? errorCode;
+
+  RNiceException({
+    this.message,
     this.cause,
     this.defMessage,
     StackTrace? stackTrace,
+    this.errorCode,
   }) : stackTrace = stackTrace ?? StackTrace.current;
 
-  String? get causeMessage {
+  String? get causeMessage$ {
     final c = cause;
     if (c != null) {
       try {
@@ -321,12 +329,27 @@ class RNiceException implements Exception {
     return null;
   }
 
+  int? get errorCode$ {
+    final code = errorCode;
+    if (code == null) {
+      try {
+        return (cause as dynamic).errorCode;
+      } catch (e) {
+        //no op
+      }
+    }
+    return code;
+  }
+
   @override
   String toString() {
-    final msg = message ?? causeMessage;
+    final msg = message ?? causeMessage$;
     if (!isDebugFlag) {
       //混淆之后[runtimeType]没有意义了
-      return msg ?? defMessage ?? "Exception!";
+      final code = errorCode$;
+      return msg ??
+          defMessage ??
+          (code == null ? "Error!" : "Error Code:$code");
     }
     final result = msg ?? cause?.toString() ?? "[${classHash()}]";
     if (isDebug) {
@@ -339,15 +362,16 @@ class RNiceException implements Exception {
 //MARK: - export
 
 /// 导出图片到本地
-void $exportImage(BuildContext? context, UiImage? image, {
-  String? name
-}) {
+void $exportImage(BuildContext? context, UiImage? image, {String? name}) {
   if (image == null) return;
   wrapLoading(() async {
-    await image.writeToFile(
-        fileName: name ?? nowTimeFileName().ensureSuffix(".png"),
-        useCacheFolder: true).getValue((file, error) {
-      saveFilePath(file?.path, context, null);
-    });
+    await image
+        .writeToFile(
+          fileName: name ?? nowTimeFileName().ensureSuffix(".png"),
+          useCacheFolder: true,
+        )
+        .getValue((file, error) {
+          saveFilePath(file?.path, context, null);
+        });
   }());
 }
