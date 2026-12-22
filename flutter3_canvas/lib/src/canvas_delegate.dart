@@ -1184,10 +1184,8 @@ class CanvasDelegate with Diagnosticable implements TickerProvider {
     bool reverse = false,
   }) {
     try {
-      for (final client
-          in reverse
-              ? canvasListeners.toList(growable: false).reversed
-              : canvasListeners) {
+      final list = canvasListeners.toList(growable: false);
+      for (final client in reverse ? list.reversed : list) {
         try {
           final result = action(client);
           if (result is bool && result) {
