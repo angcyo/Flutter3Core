@@ -64,6 +64,7 @@ part 'src/file/file_log.dart';
 part 'src/file/file_pub_ex.dart';
 part 'src/file/file_type.dart';
 part 'src/isar/hive/hive_ex.dart';
+part 'src/isar/hive/hive_rect_value.dart';
 part 'src/isar/hive/hive_string_value.dart';
 part 'src/isar/hive/hive_value.dart';
 part 'src/isar/isar_ex.dart';

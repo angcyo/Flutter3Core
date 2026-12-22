@@ -40,6 +40,9 @@ final class HiveStringValue {
   /// 获取
   String? get() => value;
 
+  /// 获取一个非空值
+  String get it => value ?? "";
+
   //MARK: - other
 
   /// 判断是否和String对象相等

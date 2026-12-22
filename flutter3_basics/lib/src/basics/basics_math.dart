@@ -367,6 +367,8 @@ extension MathStringEx on String {
     }
   }
 
+  /// LTRB
+  /// "l,t,r,b"
   Rect? get tryParseLTRBRect {
     try {
       final list = split(",");
