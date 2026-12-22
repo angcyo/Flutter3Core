@@ -218,7 +218,8 @@ extension GoRouterStringEx on String {
       GoRouter.of(context).go(this, extra: extra);
 
   /// 判断当前路由是否是[this]
-  bool isCurrentRoute(BuildContext context) => startsWith(context.goRouterPath);
+  bool isCurrentRoute(BuildContext context) =>
+      this == context.goRouterPath /*startsWith(context.goRouterPath)*/;
 }
 
 extension GoRouterWidgetEx on Widget {
