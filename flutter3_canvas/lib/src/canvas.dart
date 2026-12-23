@@ -899,6 +899,10 @@ class CanvasListener {
   )?
   onCanvasFocusChanged;
 
+  /// [CanvasDelegate.dispatchCanvasCustomEvent]
+  final void Function(CanvasDelegate delegate, Object event, Object? data)?
+  onCanvasCustomEventAction;
+
   CanvasListener({
     this.onCanvasPaintAction,
     this.onCanvasAttachAction,
@@ -940,5 +944,6 @@ class CanvasListener {
     this.onCanvasOverlayComponentAction,
     this.onCanvasMaybePop,
     this.onCanvasFocusChanged,
+    this.onCanvasCustomEventAction,
   });
 }

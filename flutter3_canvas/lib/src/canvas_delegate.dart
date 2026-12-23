@@ -1787,6 +1787,14 @@ class CanvasDelegate with Diagnosticable implements TickerProvider {
     return handle;
   }
 
+  /// 派发自定义事件
+  /// - 用于自定义的事件通知
+  void dispatchCanvasCustomEvent(Object event, Object? data) {
+    _eachCanvasListener((element) {
+      element.onCanvasCustomEventAction?.call(this, event, data);
+    });
+  }
+
   //endregion ---事件派发---
 
   //region ---辅助---
