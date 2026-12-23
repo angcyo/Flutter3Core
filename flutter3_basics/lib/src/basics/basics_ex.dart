@@ -2009,6 +2009,12 @@ extension SizeEx on Size {
   );
 }
 
+extension RectIterableEx on Iterable<Rect> {
+  /// 合并成一个大矩形
+  Rect get mergedRect =>
+      fold<Rect>(firstOrNull ?? Rect.zero, (a, b) => a.expandToInclude(b));
+}
+
 //endregion Rect/Offset/Size 扩展
 
 //region bool 扩展
