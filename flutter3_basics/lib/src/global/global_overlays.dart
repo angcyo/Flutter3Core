@@ -49,7 +49,9 @@ enum OverlayAnimate {
 enum OverlayPosition { top, center, bottom }
 
 /// 最后一次显示的toast
-OverlayEntry? _lastToastEntry;
+/// - 不同的位置允许同时显示,
+/// - 相同的位置才会覆盖
+final Map<OverlayPosition, OverlayEntry?> _lastToastEntryMap = {};
 
 /// toast通知
 /// [toast] -> [showNotification]->[showOverlay]
@@ -95,13 +97,13 @@ OverlayEntry? toast(
     loadingInfoNotifier: loadingInfoNotifier,
     onRemoveAction: () {
       if (mutex) {
-        _lastToastEntry = null;
+        _lastToastEntryMap.remove(position)?.remove();
       }
     },
   );
   if (mutex) {
-    _lastToastEntry?.remove();
-    _lastToastEntry = entry;
+    _lastToastEntryMap.remove(position)?.remove();
+    _lastToastEntryMap[position] = entry;
   }
   return entry;
 }
