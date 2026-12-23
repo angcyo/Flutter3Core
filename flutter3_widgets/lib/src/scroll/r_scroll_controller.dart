@@ -357,7 +357,7 @@ class RScrollController extends ScrollController {
   @updateMark
   bool updateLoadMoreState(
     WidgetBuildState widgetState,
-    stateData, {
+    Object? stateData, {
     bool? isDataEmpty,
   }) {
     //debugger();
