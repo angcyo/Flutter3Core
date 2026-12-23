@@ -790,21 +790,21 @@ class CanvasDelegate with Diagnosticable implements TickerProvider {
 
     if (isInRight && isInBottom) {
       followContentEdge(
-        alignment: Alignment.topLeft,
+        alignment: .topLeft,
         animate: animate,
         awaitAnimate: awaitAnimate,
       );
     } else if (isInBottom) {
       //目标在视口整体中心的下方, 则内容区域往上移动
       followContentEdge(
-        alignment: Alignment.topCenter,
+        alignment: .topCenter,
         animate: animate,
         awaitAnimate: awaitAnimate,
       );
     } else if (isInRight) {
       //目标在视口整体中心的右边, 则内容区域往左移动
       followContentEdge(
-        alignment: Alignment.centerLeft,
+        alignment: .centerLeft,
         animate: animate,
         awaitAnimate: awaitAnimate,
       );
@@ -816,7 +816,7 @@ class CanvasDelegate with Diagnosticable implements TickerProvider {
   void selectElement(
     ElementPainter? element, {
     @defInjectMark bool? followPainter,
-    ElementSelectType selectType = ElementSelectType.user,
+    ElementSelectType selectType = .user,
   }) {
     canvasElementManager.selectElement(
       element,
@@ -833,7 +833,7 @@ class CanvasDelegate with Diagnosticable implements TickerProvider {
     EdgeInsets? margin,
     BoxFit? fit,
     //--
-    ElementSelectType selectType = ElementSelectType.user,
+    ElementSelectType selectType = .user,
   }) {
     canvasElementManager.resetSelectedElementList(
       elementPainters,
@@ -850,9 +850,7 @@ class CanvasDelegate with Diagnosticable implements TickerProvider {
 
   /// 清除选中的元素集合
   @api
-  void clearSelectedElement({
-    ElementSelectType selectType = ElementSelectType.user,
-  }) {
+  void clearSelectedElement({ElementSelectType selectType = .user}) {
     canvasElementManager.clearSelectedElement(selectType: selectType);
   }
 
@@ -868,16 +866,14 @@ class CanvasDelegate with Diagnosticable implements TickerProvider {
   @supportUndo
   void removeElementList(
     List<ElementPainter>? list, {
-    UndoType undoType = UndoType.normal,
-    ElementSelectType selectType = ElementSelectType.user,
+    UndoType undoType = .normal,
+    ElementSelectType selectType = .user,
   }) {
     if (list == null || isNil(list)) {
       return;
     }
 
-    final undoStateStack = undoType == UndoType.normal
-        ? createStateStack()
-        : null;
+    final undoStateStack = undoType == .normal ? createStateStack() : null;
 
     //--开始操作
     final removeList = <ElementPainter>[];
@@ -915,13 +911,9 @@ class CanvasDelegate with Diagnosticable implements TickerProvider {
       ElementChangeType.remove,
       undoType,
     );
-    dispatchCanvasElementListRemoveChanged(
-      CanvasElementType.element,
-      elements,
-      removeList,
-    );
+    dispatchCanvasElementListRemoveChanged(.element, elements, removeList);
 
-    if (undoType == UndoType.normal) {
+    if (undoType == .normal) {
       final redoStateStack = createStateStack();
       canvasUndoManager.addUntoState(undoStateStack, redoStateStack);
     }
