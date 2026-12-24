@@ -78,9 +78,61 @@ OverlayEntry? toast(
   bool maintainBottomViewPadding = true,
   // 显示时, 是否互斥, 互斥的情况下, 会自动隐藏上一次的弹窗
   bool mutex = true,
+  //--是否使用堆叠样式
+  bool useStackStyle = true,
 }) {
   if (msg == null) return null;
-  final haveOldEntry = mutex ? _lastToastEntryMap.containsKey(position) : false;
+  if (useStackStyle) {
+    OverlayState? overlayState;
+    if (GlobalConfig.def.globalAppContext != null) {
+      try {
+        overlayState = Overlay.of(GlobalConfig.def.globalAppContext!);
+      } catch (e) {
+        assert(() {
+          l.w(e);
+          //debugger();
+          return true;
+        }());
+      }
+    }
+    if (overlayState == null) {
+      if (isSchedulerPhase) {
+        assert(() {
+          debugPrint('界面正在调度中,请稍后重试.');
+          return true;
+        }());
+      } else {
+        GlobalConfig.def.globalTopContext?.eachVisitChildElements((
+          element,
+          depth,
+          childIndex,
+        ) {
+          if (element.widget is Overlay) {
+            overlayState =
+                (element as StatefulElement?)?.state as OverlayState?;
+            return false;
+          }
+          return true;
+        });
+      }
+    }
+    if (overlayState != null) {
+      StackedToast.show(
+        overlayState!,
+        msg,
+        position: position,
+        background: background,
+        bgBlurSigma: bgBlurSigma,
+        margin: margin,
+        padding: padding,
+        maintainBottomViewPadding: maintainBottomViewPadding,
+      );
+      return StackedToast._entry;
+    }
+  }
+
+  OverlayEntry? oldEntry = _lastToastEntryMap[position];
+  final haveOldEntry = mutex ? oldEntry != null : false;
   final entry = showNotification(
     (context) {
       return ToastWidget(
@@ -98,12 +150,16 @@ OverlayEntry? toast(
     loadingInfoNotifier: loadingInfoNotifier,
     onRemoveAction: () {
       if (mutex) {
-        _lastToastEntryMap.remove(position)?.remove();
+        oldEntry?.remove();
+        oldEntry = null;
+        _lastToastEntryMap.remove(position);
       }
     },
   );
   if (mutex) {
-    _lastToastEntryMap.remove(position)?.remove();
+    oldEntry?.remove();
+    oldEntry = null;
+    _lastToastEntryMap.remove(position);
     _lastToastEntryMap[position] = entry;
   }
   return entry;
@@ -119,12 +175,15 @@ OverlayEntry? toastBlur({
   OverlayPosition position = .center,
   LoadingValueNotifier? loadingInfoNotifier,
   bool maintainBottomViewPadding = true /*是否保持底部的Padding(键盘/导航)*/,
+  //--是否使用堆叠样式
+  bool useStackStyle = true,
 }) => toast(
   msg ?? text?.toString().text(useDefStyle: false),
   bgBlurSigma: bgBlurSigma,
   position: position,
   loadingInfoNotifier: loadingInfoNotifier,
   maintainBottomViewPadding: maintainBottomViewPadding,
+  useStackStyle: useStackStyle,
 );
 
 /// 顶部全屏toast
@@ -139,8 +198,10 @@ OverlayEntry? toastMessage(
   EdgeInsetsGeometry? padding,
   EdgeInsetsGeometry? margin,
   //--
-  OverlayPosition position = OverlayPosition.top,
-  OverlayAnimate? animate = OverlayAnimate.scale,
+  OverlayPosition position = .top,
+  OverlayAnimate? animate = .scale,
+  //--是否使用堆叠样式
+  bool useStackStyle = true,
 }) => msg == null
     ? null
     : showNotification(
@@ -159,7 +220,7 @@ OverlayEntry? toastMessage(
           return child;
         },
         position: position,
-        animate: animate ?? OverlayAnimate.opacity,
+        animate: animate ?? .opacity,
       );
 
 /// [toastInfo] -> [toastMessage] -> [showNotification]->[showOverlay]
@@ -176,17 +237,18 @@ OverlayEntry? toastInfo(
   EdgeInsetsGeometry? margin,
   //--
   double? bgBlurSigma,
-  OverlayPosition position = OverlayPosition.top,
-  OverlayAnimate? animate = OverlayAnimate.scale,
+  OverlayPosition position = .top,
+  OverlayAnimate? animate = .scale,
   //--
   TextStyle? textStyle,
 }) {
   if (msg == null) return null;
+  final globalTheme = GlobalConfig.def.globalTheme;
   return toastMessage(
     child ??
         LastExtendRow(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: .center,
+          mainAxisSize: .min,
           lastExtend: true,
           children: [
             iconWidget ??
@@ -200,10 +262,10 @@ OverlayEntry? toastInfo(
               msg,
               style:
                   textStyle ??
-                  GlobalConfig.def.globalTheme.textGeneralStyle.copyWith(
+                  globalTheme.textGeneralStyle.copyWith(
                     color: $darkOr(
-                      GlobalConfig.def.globalTheme.whiteColor,
-                      GlobalConfig.def.globalTheme.themeWhiteColor,
+                      globalTheme.whiteColor,
+                      globalTheme.themeWhiteColor,
                     ),
                   ),
             ),
@@ -216,9 +278,7 @@ OverlayEntry? toastInfo(
             /*.expanded(), 不使用`expanded`无法换行*/
           ],
         ),
-    background:
-        background ??
-        GlobalConfig.def.globalTheme.blackBgColor.withValues(alpha: 0.8),
+    background: background ?? globalTheme.blackBgColor.withValues(alpha: 0.8),
     position: position,
     bgBlurSigma: bgBlurSigma,
     padding: padding,
@@ -240,8 +300,8 @@ OverlayEntry? toastInfoBlack(
   EdgeInsetsGeometry? padding,
   EdgeInsetsGeometry? margin,
   //--
-  OverlayPosition position = OverlayPosition.top,
-  OverlayAnimate? animate = OverlayAnimate.scale,
+  OverlayPosition position = .top,
+  OverlayAnimate? animate = .scale,
 }) => toastInfo(
   msg,
   padding: padding,
@@ -270,13 +330,13 @@ OverlayEntry? showSimpleNotification(
   double elevation = 16,
 
   /// 显示的位置
-  OverlayPosition position = OverlayPosition.top,
+  OverlayPosition position = .top,
 
   /// 显示的动画
   OverlayAnimate? animate,
 
   /// 滑动删除的方向
-  DismissDirection? slideDismissDirection = DismissDirection.horizontal,
+  DismissDirection? slideDismissDirection = .horizontal,
 
   //---ListTile---
 
@@ -293,7 +353,7 @@ OverlayEntry? showSimpleNotification(
   EdgeInsetsGeometry? contentPadding,
 }) {
   final stateKey = GlobalKey<OverlayAnimatedState>();
-  final dismissDirection = slideDismissDirection ?? DismissDirection.none;
+  final dismissDirection = slideDismissDirection ?? .none;
 
   //判断背景颜色是否是亮色, 亮色用默认的文本图标颜色
   final isLight = background?.isLight ?? false;

@@ -80,21 +80,20 @@ class _ToastWidgetState extends State<ToastWidget> {
             },
             child: widget.child,
           );
-    final isLight = widget.background?.isLight ?? false;
+    final globalTheme = GlobalConfig.def.globalTheme;
+    final background =
+        widget.background ?? "#333333".toColor().withValues(alpha: 0.6);
+    final isLight = background.isLight;
     final textColor = isLight
         ? (GlobalConfig.def.themeData?.textTheme.titleSmall?.color ??
               Colors.black87)
         : context.isThemeDark
-        ? GlobalConfig.def.globalTheme.whiteColor
-        : GlobalConfig.def.globalTheme.themeWhiteColor;
+        ? globalTheme.whiteColor
+        : globalTheme.themeWhiteColor;
     //添加背景
     //debugger();
     result =
-        Container(
-              color: widget.background ?? "#333333".toColor().withValues(alpha: 0.6),
-              padding: widget.padding,
-              child: result,
-            )
+        Container(color: background, padding: widget.padding, child: result)
             .constrainedMax(maxWidth: math.min(screenWidth, screenHeight))
             .blur(sigma: widget.bgBlurSigma);
     //添加圆角

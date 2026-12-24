@@ -2708,6 +2708,27 @@ extension WidgetEx on Widget {
     );
   }
 
+  /// 溢出盒子, 允许child的大小超过parent溢出
+  /// [OverflowBox]
+  Widget overflowBox({
+    double? minWidth,
+    double? maxWidth,
+    double? minHeight,
+    double? maxHeight,
+    AlignmentGeometry alignment = .center,
+    OverflowBoxFit fit = .max,
+  }) {
+    return OverflowBox(
+      alignment: alignment,
+      minWidth: minWidth,
+      maxWidth: maxWidth,
+      minHeight: minHeight,
+      maxHeight: maxHeight,
+      fit: fit,
+      child: this,
+    );
+  }
+
   /// 固定大小约束
   /// [constrainedBox]
   Widget constrainedFixed(Size size) {

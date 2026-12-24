@@ -152,6 +152,7 @@ part 'src/global/keyboard/shortcut_manager.dart';
 part 'src/global/overlay/overlay_animation.dart';
 part 'src/global/overlay/overlay_manage.dart';
 part 'src/global/overlay/overlay_notification.dart';
+part 'src/global/overlay/overlay_stacked.dart';
 part 'src/l.dart';
 part 'src/meta/meta.dart';
 part 'src/meta/package_info_meta.dart';
