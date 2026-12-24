@@ -319,9 +319,9 @@ class _ToastCardState extends State<_ToastCard> {
                         (item.margin?.horizontal ?? 0) -
                         (item.padding?.horizontal ?? 0)),
                 maxHeight: screen.height * 0.6,
-              ),
+              ).blur(sigma: item.bgBlurSigma),
         ),
-      ).blur(sigma: item.bgBlurSigma),
+      ),
     );
   }
 }
