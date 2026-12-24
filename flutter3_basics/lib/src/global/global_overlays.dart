@@ -80,6 +80,7 @@ OverlayEntry? toast(
   bool mutex = true,
 }) {
   if (msg == null) return null;
+  final haveOldEntry = mutex ? _lastToastEntryMap.containsKey(position) : false;
   final entry = showNotification(
     (context) {
       return ToastWidget(
@@ -93,7 +94,7 @@ OverlayEntry? toast(
       );
     },
     position: position,
-    animate: animate ?? .opacity,
+    animate: animate ?? (haveOldEntry ? .none : .opacity),
     loadingInfoNotifier: loadingInfoNotifier,
     onRemoveAction: () {
       if (mutex) {
